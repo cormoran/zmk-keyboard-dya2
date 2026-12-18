@@ -1,0 +1,3 @@
+#define DYA2_RP2040
+#define DYA2_RIGHT_TRACKBALL
+#include "dya2_right.overlay"

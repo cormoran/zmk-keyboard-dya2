@@ -1,0 +1,10 @@
+description: DYA2 single-wire half-duplex PIO UART
+compatible: "cormoran,dya2-pio-uart"
+include: [uart-controller.yaml, pinctrl-device.yaml]
+properties:
+  current-speed:
+    required: true
+  pinctrl-0:
+    required: true
+  pinctrl-names:
+    required: true

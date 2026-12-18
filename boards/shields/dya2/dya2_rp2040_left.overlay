@@ -1,0 +1,2 @@
+#define DYA2_RP2040
+#include "dya2_left.overlay"
