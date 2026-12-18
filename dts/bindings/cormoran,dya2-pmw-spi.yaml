@@ -1,0 +1,10 @@
+description: DYA2 three-wire PMW3610 bus
+compatible: "cormoran,dya2-pmw-spi"
+include: spi-controller.yaml
+properties:
+  sck-gpios:
+    type: phandle-array
+    required: true
+  sdio-gpios:
+    type: phandle-array
+    required: true

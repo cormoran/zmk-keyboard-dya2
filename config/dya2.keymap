@@ -57,6 +57,7 @@
 
 / {
     macros {
+#ifndef DYA2_RP2040
         btsel: bt_sel {
             compatible = "zmk,behavior-macro-one-param";
             display-name = "&bt BT_SEL for macro";
@@ -69,6 +70,7 @@
             #binding-cells = <1>;
             bindings = <&macro_param_1to2>, <&bt BT_SEL MACRO_PLACEHOLDER>, <&bt BT_CLR>;
         };
+#endif
         ZMK_MACRO(nxt_win,
             display-name = "Next Window";
             bindings = <&macro_press &kp LWIN &kp LCTRL>
@@ -81,6 +83,7 @@
                      , <&macro_tap &kp LEFT_ARROW>
                      , <&macro_release &kp LCTRL &kp LWIN>;
         )
+#ifndef DYA2_RP2040
         // Disconnect from all BLE once for reliable connection to selected profile.
         // ZMK automatically reconnects to current profile right after disconnection.
         bt_nxt: bt_nxt {
@@ -90,6 +93,7 @@
             bindings = <&out OUT_BLE &bt BT_NXT &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3>;
             display-name = "BT Next with disconnect";
         };
+#endif
         // Change default layer for current transport.
         df_nxt: df_nxt {
             compatible = "zmk,behavior-macro";
@@ -99,6 +103,7 @@
         };
     };
     behaviors {
+#ifndef DYA2_RP2040
         btselclr: bt_sel_clear {
             compatible = "zmk,behavior-hold-tap";
             display-name = "Select BT profile on tap and disconnect on hold > 5sec";
@@ -108,6 +113,7 @@
             bindings = <&btclr>, <&btsel>;
             display-name = "BT Sel-Clear";
         };
+#endif
         // td0: tap_dance_0 {
         //     compatible = "zmk,behavior-tap-dance";
         //     #binding-cells = <0>;
@@ -188,7 +194,11 @@
             display-name = "Config";
             bindings = <
             &kp GRAVE  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F5  &kp  F6                                      &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &kp C_AL_LOCK  &none
+#ifdef DYA2_RP2040
+            &bootloader  &none  &none  &none  &none  &none       &trans          &kp C_BRI_DEC  &kp C_BRI_INC  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &trans  &trans  &bootloader
+#else
             &bootloader  &btselclr 0 0  &btselclr 1 1 &btselclr 2 2 &btselclr 3 3 &out OUT_TOG       &trans          &kp C_BRI_DEC  &kp C_BRI_INC  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &trans  &trans  &bootloader
+#endif
             &trans  RTD_SLOT_0  &trans  &trans  &trans  &trans  &trans                                              &trans  &trans  RTD_SLOT_0  &trans  &trans  &trans  &trans  &trans
             &trans  &animtrig ANM_TRG 0  &animtrig ANM_TRG 1  &animtrig ANM_TRG 2  &trans  &trans           &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp PG_UP  &trans
             &studio_unlock  &trans  &trans  &trans  &trans  &trans                                                          &trans  &trans  &trans  &kp HOME  &kp PG_DN  &kp END

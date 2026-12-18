@@ -136,33 +136,17 @@
 		compatible = "zmk,kscan-gpio-charlieplex";
 		debounce-press-ms = <10>;
 		debounce-release-ms = <20>;
-		gpios
-		= <&xiao_d 3 (GPIO_ACTIVE_HIGH)>
-		, <&xiao_d 4 (GPIO_ACTIVE_HIGH)>
-		, <&xiao_d 6 (GPIO_ACTIVE_HIGH)>
-		, <&xiao_d 7 (GPIO_ACTIVE_HIGH)>
-		, <&gpio0 15 (GPIO_ACTIVE_HIGH)>
-		, <&gpio0 19 (GPIO_ACTIVE_HIGH)>
-		, <&gpio1  1 (GPIO_ACTIVE_HIGH)>
-		;
 		wakeup-source;
 		interrupt-gpios = <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 	};
 	
 	kscan_touch: kscan_touch {
 		compatible = "zmk,kscan-gpio-direct";
-		input-gpios
-		= <&gpio0  31 (GPIO_ACTIVE_LOW)>
-		, <&gpio1 3 (GPIO_ACTIVE_LOW)>
-		, <&gpio1 5 (GPIO_ACTIVE_LOW)>
-		, <&gpio1 7 (GPIO_ACTIVE_LOW)>
-		;
 		// wakeup-source; // set in keymap fiel
 	};
 	
 	led_power: led_power {
 		compatible = "zmk,ext-power-transient";
-		control-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW)>;
 	};
 	
 	// Disabled default. Enabled by right-trackball snippet.
@@ -172,9 +156,8 @@
 		input-processors = <&mouse_runtime_input_processor &scroll_runtime_input_processor>;
 	};
 	
-	wired_split {
+	wired_split: wired_split {
 		compatible = "zmk,wired-split";
-		device = <&uart0>;
 		half-duplex;
 	};
 	
@@ -208,61 +191,6 @@
 	axis-snap-threshold = <600>;
 };
 
-// Use NFC pins as GPIOs
-&uicr {
-	nfct-pins-as-gpios;
-};
-
-//
-// pinctrl for LED strip (SK6812-MINI-E)
-//
-
-&pinctrl {
-	spi3_default: spi3_default {
-		group1 {
-			psels = <NRF_PSEL(SPIM_MOSI, 0, 9)>;
-		};
-	};
-	
-	spi3_sleep: spi3_sleep {
-		group1 {
-			psels = <NRF_PSEL(SPIM_MOSI, 0, 9)>;
-			low-power-enable;
-		};
-	};
-};
-
-&spi3 {
-	compatible = "nordic,nrf-spim";
-	status = "okay";
-	
-	pinctrl-0 = <&spi3_default>;
-	pinctrl-1 = <&spi3_sleep>;
-	pinctrl-names = "default", "sleep";
-	
-	led_strip: ws2812@0 {
-		compatible = "worldsemi,ws2812-spi";
-		reg = <0>;
-		// Note: Frequency should be between 2.5MHz to 5MHz
-		// 2.5MHz: = 1sec / 0.4us
-		//           where 0.4us is min (T0H max, T0L max, T1H max, T1L max)
-		//                 T0H max = 0.4us, T1H max = 1.0us, T0L,T1L max = 20us
-		// 5MHz: = min(1sec / 0.2us, 1sec / 1.2us * 8bit)
-		//           where 0.2us is min (T0H min, T0L min, T1H min, T1L min)
-		//                               T0H min = 0.2us, T1L min = 0.2us, T1H min = 0.58us, T0L min = 0.8us
-		//                 1.2us is T min
-		//                 8bit is because this driver builds 1frame with 8bit (spi-one-frame, spi-zero-frame)
-		spi-max-frequency = <4000000>;// 4MHz = 0.25us
-		
-		chain-length = <4>; /* number of LEDs */
-		spi-one-frame = <0x70>;// 01110000 -> T1H = 0.25 * 3 = 0.75us is between 0.58 and 1.0
-		spi-zero-frame = <0x40>;// 01000000 -> T0H = 0.25us is between 0.2 and 0.4
-		color-mapping = <LED_COLOR_ID_GREEN
-		LED_COLOR_ID_RED
-		LED_COLOR_ID_BLUE>;
-	};
-};
-
 &animation_layer_status {
 	pixels = <0 1 2 3>;
 	default-color = <HSL(240, 100, 50)>;
@@ -280,62 +208,8 @@
 	>;
 };
 
-&vbatt {
-	io-channels = <&adc 0>;
-	power-gpios;// unset
-	output-ohms = <470000>;
-	full-ohms = <(1000000 + 470000)>;
-	// For Ni-Mh 1U
-	mv-to-pct-thresholds = <1100 1150 1200 1220 1240 1260 1280 1300 1320 1350 1400>;
-};
-
-&spi0 {
-	trackball_r: trackball_r@0 {
-		status = "disabled";
-		reg = <0>;
-	};
-};
-
-&uart0 {
-	compatible = "nordic,nrf-uarte";
-	current-speed = <19200>;
-	status = "okay";
-	pinctrl-0 = <&uart0_rx>;
-	pinctrl-1 = <&uart0_sleep>;
-	pinctrl-2 = <&uart0_tx>;
-	pinctrl-names = "rx", "sleep", "tx";
-	half-duplex;
-};
-
-&pinctrl {
-	uart0_rx: uart0_rx {
-		group1 {
-			psels = <NRF_PSEL(UART_RX, 0, 3)>;
-			bias-pull-up;
-		};
-		group2 {
-			psels = <NRF_PSEL_DISCONNECTED(UART_TX)>;
-		};
-	};
-	uart0_sleep: uart0_sleep {
-		group1 {
-			psels = <NRF_PSEL(UART_RX, 0, 3)>, <NRF_PSEL_DISCONNECTED(UART_TX)>;
-			low-power-enable;
-		};
-	};
-	uart0_tx: uart0_tx {
-		group1 {
-			psels = <NRF_PSEL(UART_TX, 0, 3)>;
-			bias-pull-up;
-		};
-		group2 {
-			psels = <NRF_PSEL_DISCONNECTED(UART_RX)>;
-		};
-	};
-};
-
-// For zephyr4.1
-// Disabling default CDC ACM UART
-&board_cdc_acm_uart {
-	status = "disabled";
-};
+#ifdef DYA2_RP2040
+#include "dya2-rp2040.dtsi"
+#else
+#include "dya2-nrf52840.dtsi"
+#endif

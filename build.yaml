@@ -41,3 +41,13 @@ include:
     shield: dya2_left
     snippets:
       - develop_peripheral
+
+  - artifact: rp2040_plus_right_trackball
+    board: xiao_rp2040//zmk
+    shield: dya2_rp2040_right
+    snippets:
+      - studio-rpc-usb-uart
+
+  - artifact: rp2040_plus_left
+    board: xiao_rp2040//zmk
+    shield: dya2_rp2040_left

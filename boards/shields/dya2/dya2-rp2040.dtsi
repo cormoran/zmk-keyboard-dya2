@@ -1,0 +1,108 @@
+// Match the physical castellations of the nRF52840 Plus, not its D numbers.
+&kscan_matrix {
+	gpios = <&xiao_d 3 GPIO_ACTIVE_HIGH>, <&xiao_d 4 GPIO_ACTIVE_HIGH>,
+		<&xiao_d 6 GPIO_ACTIVE_HIGH>, <&xiao_d 7 GPIO_ACTIVE_HIGH>,
+		<&gpio0 5 GPIO_ACTIVE_HIGH>, <&gpio0 13 GPIO_ACTIVE_HIGH>,
+		<&gpio0 14 GPIO_ACTIVE_HIGH>;
+};
+
+&kscan_touch {
+	input-gpios = <&gpio0 17 GPIO_ACTIVE_LOW>, <&gpio0 8 GPIO_ACTIVE_LOW>,
+		<&gpio0 9 GPIO_ACTIVE_LOW>, <&gpio0 10 GPIO_ACTIVE_LOW>;
+};
+
+// Keep GP29 connected to the D3 matrix pad instead of the battery divider.
+&gpio0 {
+	battery-sense-disable {
+		gpio-hog;
+		gpios = <24 GPIO_ACTIVE_HIGH>;
+		output-low;
+	};
+	/delete-node/ neopixel-power-enable;
+};
+
+&adc { status = "disabled"; };
+&i2c1 { status = "disabled"; };
+&spi0 { status = "disabled"; };
+&uart0 { status = "disabled"; };
+/delete-node/ &green_led;
+/delete-node/ &red_led;
+/ {
+	aliases {
+		/delete-property/ led1;
+		/delete-property/ led2;
+	};
+
+	pmw_spi: pmw-spi {
+		compatible = "cormoran,dya2-pmw-spi";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		sck-gpios = <&xiao_d 5 GPIO_ACTIVE_HIGH>;
+		sdio-gpios = <&xiao_d 8 GPIO_ACTIVE_HIGH>;
+		cs-gpios = <&xiao_d 10 GPIO_ACTIVE_LOW>;
+		status = "disabled";
+
+		trackball_r: trackball@0 {
+			reg = <0>;
+			status = "disabled";
+		};
+	};
+};
+
+#ifdef DYA2_RIGHT_TRACKBALL
+&pmw_spi { status = "okay"; };
+&trackball_r {
+	compatible = "cormoran,pmw3610";
+	status = "okay";
+	spi-max-frequency = <500000>;
+	irq-gpios = <&xiao_d 9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	evt-type = <INPUT_EV_REL>;
+	x-input-code = <INPUT_REL_X>;
+	y-input-code = <INPUT_REL_Y>;
+};
+&trackball_listener {
+	status = "okay";
+	device = <&trackball_r>;
+};
+#endif
+
+&led_power { control-gpios = <&gpio0 16 GPIO_ACTIVE_LOW>; };
+&ws2812_pio0_default { ws2812 { pinmux = <PIO0_P15>; }; };
+led_strip: &ws2812 {
+	gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+	chain-length = <4>;
+};
+
+/delete-node/ &init_animation;
+/delete-node/ &battery_status_animation;
+/delete-node/ &endpoint_status_animation;
+
+&animation_control {
+	powered-animations = <&animation_layer_status &rainbow_animation>;
+	battery-animations = <&animation_layer_status>;
+	behavior-animations = <&red_animation &rainbow_animation &animation_layer_status>;
+	init-animation = <&rainbow_animation>;
+	activation-animation = <&animation_layer_status>;
+};
+
+&pinctrl {
+	split_default: split_default {
+		data {
+			pinmux = <PIO1_P27>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+};
+
+&pio1 {
+	status = "okay";
+	split_uart: split-uart {
+		compatible = "cormoran,dya2-pio-uart";
+		current-speed = <115200>;
+		pinctrl-0 = <&split_default>;
+		pinctrl-names = "default";
+	};
+};
+
+&wired_split { device = <&split_uart>; };

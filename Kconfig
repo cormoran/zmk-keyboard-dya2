@@ -1,0 +1,5 @@
+config DYA2_PIO_UART
+    def_bool DT_HAS_CORMORAN_DYA2_PIO_UART_ENABLED
+    select SERIAL_HAS_DRIVER
+    select PICOSDK_USE_PIO
+    select PICOSDK_USE_CLAIM
