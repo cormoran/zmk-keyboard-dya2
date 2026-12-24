@@ -37,7 +37,7 @@ jobs:
           west init -l config --mf west-standalone.yml
           west update --narrow
           west zephyr-export
-          west zmk-build config --build-yaml build-studio-test.yaml -d build -q
+          west zmk-build tests/studio-xiao/config -m . -d build -q
       - name: Verify generated configuration and USB-only devicetree
         run: |
           zephyr="$(west list zephyr -f '{abspath}')"
