@@ -55,3 +55,20 @@ If build succeeds, the firmware shows up under `../build/<artifact>/zephyr/zmk.u
 ## Default keymap
 
 ![](keymap-drawer/dya2.svg)
+
+## USB Studio integration test fixture
+
+The **Build Studio XIAO test fixture** workflow produces
+`dya2_studio_test_xiao_ble.uf2` for a standalone Seeed XIAO nRF52840 BLE.
+Use it on a dedicated test board over USB. The build uses the DYA2 v2.1
+dependency lock and DYA2 physical layouts, a mock scanner, and a two-layer
+fixture keymap. It exposes unlocked Studio and Devtool key injection, event
+capture, and reboot. It has no split transport, Bluetooth, physical matrix,
+trackball, or LED driver.
+
+Position 0 sends `A` on Base and `D` on Test. Position 3 holds Test.
+To check persistence, change and save a binding in Studio, wait 10 seconds
+for the settings debounce, reboot through Devtool, then reconnect and read
+the binding back. Restore and save the starting value after testing. The
+fixture preserves saved settings across boots and shares the board's normal
+settings partition, so use a spare board.

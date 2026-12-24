@@ -1,0 +1,6 @@
+if SHIELD_DYA2_STUDIO_TEST
+
+config ZMK_KEYBOARD_NAME
+	default "DYA2 Studio Test"
+
+endif

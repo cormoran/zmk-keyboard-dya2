@@ -1,0 +1,6 @@
+include:
+  - artifact: dya2_studio_test_xiao_ble
+    board: xiao_ble//zmk
+    shield: dya2_studio_test
+    snippets:
+      - studio-rpc-usb-uart

@@ -1,0 +1,2 @@
+config SHIELD_DYA2_STUDIO_TEST
+	def_bool $(shields_list_contains,dya2_studio_test)
