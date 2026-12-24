@@ -1,0 +1,30 @@
+#include <behaviors.dtsi>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+#define EMPTY_8 &none &none &none &none &none &none &none &none
+#define EMPTY_16 EMPTY_8 EMPTY_8
+#define EMPTY_64 EMPTY_16 EMPTY_16 EMPTY_16 EMPTY_16
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		base {
+			display-name = "Base";
+			bindings = <
+				&kp A &kp B &kp C &mo 1 &rmacro 0 &rtd 0
+				EMPTY_64 EMPTY_16
+			>;
+		};
+
+		test {
+			display-name = "Test";
+			bindings = <
+				&kp D &kp E &kp F &trans &trans &trans
+				EMPTY_64 EMPTY_16
+			>;
+		};
+	};
+};
