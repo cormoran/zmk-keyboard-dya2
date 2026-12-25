@@ -52,6 +52,26 @@ west zmk-build
 
 If build succeeds, the firmware shows up under `../build/<artifact>/zephyr/zmk.uf2`.
 
+### Troubleshooting wired-split resets during Studio connection in Renode
+
+Use the `right_trackball_studio_unlocked` and `left` ELF files from
+[build.yaml](build.yaml) with the [DYA Studio two-machine harness](https://github.com/cormoran/dya-studio/tree/677177c2c9d1e2983aedbee11c895e4e7dc85cc4/e2e/renode/firmware).
+Both halves report battery level using [the voltage divider on ADC channel 0](boards/shields/dya2/dya2.dtsi).
+The standalone XIAO fixtures below disable the ADC and cannot reproduce this path.
+
+If the central resets after about 10 seconds of **emulated time**, check the
+low-priority work queue. A stack stuck in `zmk_battery_update` →
+`bvd_sample_fetch` → `adc_context_wait_for_completion` blocks the watchdog
+feed on that queue. After reset, a missing bootloader can leave the PC and
+vector table at zero, so waiting longer for USB CDC will not help.
+
+- Model the nRF52840 SAADC at `0x40007000` on both halves. The model must
+  write the sample through EasyDMA and signal completion on IRQ 7.
+- Keep `CONFIG_ZMK_WATCHDOG_FREEZE_DETECT=y` in the central's generated
+  `zephyr/.config`. Verify that Studio stays connected past the next battery
+  report and both watchdog feeds continue. A synthetic sample exercises the
+  driver but cannot verify physical battery voltage.
+
 ## Default keymap
 
 ![](keymap-drawer/dya2.svg)
