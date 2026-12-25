@@ -3,6 +3,8 @@ import pickle
 import sys
 from pathlib import Path
 
+from elftools.elf.elffile import ELFFile
+
 
 build = Path(sys.argv[1])
 enabled = set((build / ".config").read_text().splitlines())
@@ -37,10 +39,10 @@ if profile == "usb":
 elif profile == "ble":
     required.update(ble)
     forbidden.update(usb, {
-        "ZMK_DEVTOOL", "ZMK_BLE_CLEAR_BONDS_ON_START", "BT_HCI_VS",
+        "ZMK_DEVTOOL", "ZMK_BLE_CLEAR_BONDS_ON_START", "BT_HCI_VS", "BT_PRIVACY",
         "ZMK_BATTERY_REPORTING", "USB_DEVICE_STACK",
     })
-    for setting in ('BT_DEVICE_NAME="DYA2 BLE Test"', "BT_MAX_PAIRED=1", "BT_MAX_CONN=1"):
+    for setting in ('BT_DEVICE_NAME="DYA2 BLE Test"', "BT_ID_MAX=1", "BT_MAX_PAIRED=1", "BT_MAX_CONN=1"):
         if f"CONFIG_{setting}" not in enabled:
             raise SystemExit(f"Unexpected BLE configuration, expected {setting}")
 else:
@@ -52,6 +54,18 @@ for option in sorted(required):
 for option in sorted(forbidden):
     if f"CONFIG_{option}=y" in enabled:
         raise SystemExit(f"Unexpected fixture feature: {option}")
+
+# Only the BLE fixture may install the early identity commit handler.
+with (build / "zmk.elf").open("rb") as image:
+    symbols = ELFFile(image).get_section_by_name(".symtab")
+    handler = symbols.get_symbol_by_name("settings_handler_dya2_ble_fixture")
+    if bool(handler) != (profile == "ble"):
+        raise SystemExit("Unexpected BLE fixture identity handler linkage")
+    if profile == "ble":
+        # The pinned Zephyr's bt_dev starts with id_addr[0]. Only print
+        # its linker address, never identity data or runtime memory.
+        [device] = symbols.get_symbol_by_name("bt_dev")
+        print(f"BLE fixture bt_dev symbol at {device['st_value']:#010x}")
 
 # This is Zephyr's generated devicetree from the same build, including the
 # board's default nodes and snippets.

@@ -94,6 +94,12 @@ verified full backup. Do not install this image on a daily-use keyboard.
   the pinned controller and host use a random static identity. Verify a new
   address distinct from the board's normal identity, with no existing bond.
   Never select by name alone. Stop if identification is ambiguous.
+- After settings load, the fixture saves its first random static address
+  in the disposable partition before advertising. On subsequent boots in
+  the same session it reuses that address. Pair once, wait for settings to
+  settle, reboot the board and verify reconnection with the existing bond.
+  Stop if the address changes or a second pairing is requested. A failed
+  address creation or save halts the fixture before advertising.
 - Keep the session short. Disconnect, remove only the temporary test bond,
   restore the full backup including the disposable range, and verify it
   before reusing the board. Reflashing just the normal application may

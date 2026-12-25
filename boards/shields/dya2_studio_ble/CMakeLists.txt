@@ -1,0 +1,1 @@
+zephyr_library_sources_ifdef(CONFIG_SHIELD_DYA2_STUDIO_BLE fixture_identity.c)
