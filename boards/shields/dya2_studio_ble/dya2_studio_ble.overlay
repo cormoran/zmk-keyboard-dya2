@@ -1,0 +1,18 @@
+#include "../dya2_studio_test/dya2_studio_test.overlay"
+
+/* Reserve the last 32 KiB of the normal XIAO application partition for
+ * disposable settings. Leave the normal storage at 0xec000 unreferenced. */
+&code_partition {
+	reg = <0x27000 0xbd000>;
+};
+
+/delete-node/ &storage_partition;
+
+&flash0 {
+	partitions {
+		storage_partition: partition@e4000 {
+			label = "Storage";
+			reg = <0xe4000 0x8000>;
+		};
+	};
+};

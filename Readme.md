@@ -72,3 +72,29 @@ for the settings debounce, reboot through Devtool, then reconnect and read
 the binding back. Restore and save the starting value after testing. The
 fixture preserves saved settings across boots and shares the board's normal
 settings partition, so use a spare board.
+
+## BLE Studio connection test fixture
+
+The same test workflow builds a separate **dya2-studio-ble-only** artifact,
+`dya2_studio_ble_xiao_ble.uf2`, for the XIAO nRF52840. It advertises as
+`DYA2 BLE Test` and supports one peer. USB data, split, physical inputs,
+Devtool and key injection are disabled. Use Web Bluetooth to read the
+86-position Base layer and verify the first three bindings are A, B and C.
+
+**Dedicated test hardware only.** Studio is unlocked because the mock scanner
+has no unlock key. Pairing does not authenticate the first peer. Operate
+only in a controlled radio environment, with a known recovery path and a
+verified full backup. Do not install this image on a daily-use keyboard.
+
+- Before installing, verify that the entire range `[0xe4000, 0xec000)` is
+  blank (all 0xff). Stop if any byte is in use. This image uses those 32 KiB
+  of the normal application partition for disposable settings. It leaves the
+  usual settings at `[0xec000, 0xf4000)` outside its partition map.
+- A blank fixture partition and disabled vendor-specific HCI commands let
+  the pinned controller and host use a random static identity. Verify a new
+  address distinct from the board's normal identity, with no existing bond.
+  Never select by name alone. Stop if identification is ambiguous.
+- Keep the session short. Disconnect, remove only the temporary test bond,
+  restore the full backup including the disposable range, and verify it
+  before reusing the board. Reflashing just the normal application may
+  leave the temporary settings in flash.

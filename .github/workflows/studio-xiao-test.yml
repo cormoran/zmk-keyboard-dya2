@@ -9,6 +9,18 @@ permissions:
 
 jobs:
   studio-xiao-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: usb
+            config: studio-xiao
+            image: dya2_studio_test_xiao_ble
+            artifact: dya2-studio-test-xiao-ble
+          - profile: ble
+            config: studio-ble
+            image: dya2_studio_ble_xiao_ble
+            artifact: dya2-studio-ble-only
     runs-on: ubuntu-latest
     timeout-minutes: 25
     container:
@@ -17,7 +29,7 @@ jobs:
       # Immutable DYA2 v2.1 dependency lock. The normal firmware workflow keeps
       # its own dependency selection.
       DEPENDENCY_LOCK: c853793191c97ed08b0592a884f30a488b73f2a5
-      OUTPUT: build/dya2_studio_test_xiao_ble/zephyr
+      OUTPUT: build/${{ matrix.image }}/zephyr
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,17 +49,17 @@ jobs:
           west init -l config --mf west-standalone.yml
           west update --narrow
           west zephyr-export
-          west zmk-build tests/studio-xiao/config -m . -d build -q
-      - name: Verify generated configuration and USB-only devicetree
+          west zmk-build tests/${{ matrix.config }}/config -m . -d build -q
+      - name: Verify generated configuration and devicetree
         run: |
           zephyr="$(west list zephyr -f '{abspath}')"
           PYTHONPATH="$zephyr/scripts/dts/python-devicetree/src" \
-            python3 scripts/check-studio-xiao-test.py "$OUTPUT"
+            python3 scripts/check-studio-xiao-test.py "$OUTPUT" "${{ matrix.profile }}"
       - name: Name fixture artifact
-        run: cp "$OUTPUT/zmk.uf2" "$OUTPUT/dya2_studio_test_xiao_ble.uf2"
+        run: cp "$OUTPUT/zmk.uf2" "$OUTPUT/${{ matrix.image }}.uf2"
       - uses: actions/upload-artifact@v4
         with:
-          name: dya2-studio-test-xiao-ble
+          name: ${{ matrix.artifact }}
           if-no-files-found: error
           path: |
-            build/dya2_studio_test_xiao_ble/zephyr/dya2_studio_test_xiao_ble.uf2
+            build/${{ matrix.image }}/zephyr/${{ matrix.image }}.uf2

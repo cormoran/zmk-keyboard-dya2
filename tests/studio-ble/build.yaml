@@ -1,0 +1,4 @@
+include:
+  - artifact: dya2_studio_ble_xiao_ble
+    board: xiao_ble//zmk
+    shield: dya2_studio_ble
