@@ -6,22 +6,14 @@ from pathlib import Path
 
 build = Path(sys.argv[1])
 enabled = set((build / ".config").read_text().splitlines())
-for option in (
-    "ZMK_USB",
-    "USB_CDC_ACM",
+profile = sys.argv[2] if len(sys.argv) > 2 else "usb"
+required = {
     "ZMK_STUDIO",
     "ZMK_KSCAN_MOCK_DRIVER",
-    "ZMK_DEVTOOL_STUDIO_RPC",
-    "ZMK_DEVTOOL_KEY_INJECTION",
-    "ZMK_DEVTOOL_EVENT_TAP",
     "SETTINGS",
     "SETTINGS_NVS",
-):
-    if f"CONFIG_{option}=y" not in enabled:
-        raise SystemExit(f"Missing fixture feature: {option}")
-
-for option in (
-    "ZMK_BLE",
+}
+forbidden = {
     "ZMK_SPLIT",
     "ZMK_STUDIO_LOCKING",
     "ZMK_SETTINGS_RESET_ON_START",
@@ -29,7 +21,35 @@ for option in (
     "PMW3610",
     "LED",
     "LED_STRIP",
-):
+}
+usb = {
+    "ZMK_USB",
+    "USB_CDC_ACM",
+    "ZMK_STUDIO_TRANSPORT_UART",
+    "ZMK_DEVTOOL_STUDIO_RPC",
+    "ZMK_DEVTOOL_KEY_INJECTION",
+    "ZMK_DEVTOOL_EVENT_TAP",
+}
+ble = {"ZMK_BLE", "ZMK_STUDIO_TRANSPORT_BLE", "BT_SETTINGS", "BT_SMP_SC_PAIR_ONLY"}
+if profile == "usb":
+    required.update(usb)
+    forbidden.update(ble)
+elif profile == "ble":
+    required.update(ble)
+    forbidden.update(usb, {
+        "ZMK_DEVTOOL", "ZMK_BLE_CLEAR_BONDS_ON_START", "BT_HCI_VS",
+        "ZMK_BATTERY_REPORTING", "USB_DEVICE_STACK",
+    })
+    for setting in ('BT_DEVICE_NAME="DYA2 BLE Test"', "BT_MAX_PAIRED=1", "BT_MAX_CONN=1"):
+        if f"CONFIG_{setting}" not in enabled:
+            raise SystemExit(f"Unexpected BLE configuration, expected {setting}")
+else:
+    raise SystemExit(f"Unknown fixture profile: {profile}")
+
+for option in sorted(required):
+    if f"CONFIG_{option}=y" not in enabled:
+        raise SystemExit(f"Missing fixture feature: {option}")
+for option in sorted(forbidden):
     if f"CONFIG_{option}=y" in enabled:
         raise SystemExit(f"Unexpected fixture feature: {option}")
 
@@ -40,6 +60,16 @@ with (build / "edt.pickle").open("rb") as source:
 for label in ("uart0", "i2c1", "pwm0", "spi2", "qspi", "adc", "vbatt"):
     if edt.label2node[label].status != "disabled":
         raise SystemExit(f"Board peripheral still enabled: {label}")
+
+if profile == "ble":
+    for label, address, size in (
+        ("code_partition", 0x27000, 0xBD000),
+        ("storage_partition", 0xE4000, 0x8000),
+        ("boot_partition", 0xF4000, 0xC000),
+    ):
+        regs = edt.label2node[label].regs
+        if len(regs) != 1 or (regs[0].addr, regs[0].size) != (address, size):
+            raise SystemExit(f"Unexpected BLE partition: {label}")
 
 scan = edt.label2node["kscan0"]
 if scan.status != "okay" or scan.compats != ["zmk,kscan-mock"] or scan.props["events"].val:
