@@ -15,7 +15,7 @@ manifest:
       import:
         file: app/west.yml
       clone-depth: 1
-      revision: main+dya
+      revision: 9e74c581c5f3be53e9021d3e7477baf34b3b0357
     - name: zephyr
       revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
       clone-depth: 1
