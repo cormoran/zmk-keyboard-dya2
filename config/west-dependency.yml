@@ -15,7 +15,7 @@ manifest:
       import:
         file: app/west.yml
       clone-depth: 1
-      revision: 9e74c581c5f3be53e9021d3e7477baf34b3b0357
+      revision: 6a60b90ffc776e5552dc86c19c4dc66b0e131753
     - name: zephyr
       revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
       clone-depth: 1
@@ -53,7 +53,7 @@ manifest:
     - name: zmk-feature-input-stream
     - name: zmk-feature-module-physical-layout
     - name: zmk-feature-custom-settings
-      revision: 5544cef7cd69d9fb84f4b275345e7ab50d9f3334
+      revision: 050c2b736e8bac74c3db14619a4c3f8f1a55d4f4
     - name: zmk-feature-runtime-combo
       revision: a91d451dfd1a60574496971e4ce19d9e0516d4ae
     - name: zmk-feature-runtime-macro
