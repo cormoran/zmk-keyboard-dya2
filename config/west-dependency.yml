@@ -48,13 +48,18 @@ manifest:
     - name: zmk-module-ble-management
     - name: zmk-module-battery-history
     - name: zmk-module-runtime-input-processor
+      revision: 5a4bccc5bd80b4f1270a985ade5d468701eb2058
     - name: zmk-module-settings-rpc
     - name: zmk-feature-input-stream
     - name: zmk-feature-module-physical-layout
     - name: zmk-feature-custom-settings
+      revision: 5544cef7cd69d9fb84f4b275345e7ab50d9f3334
     - name: zmk-feature-runtime-combo
+      revision: a91d451dfd1a60574496971e4ce19d9e0516d4ae
     - name: zmk-feature-runtime-macro
+      revision: f8a15d176b9caec3c279c637463faa9ba8056f6d
     - name: zmk-feature-runtime-tapdance
+      revision: e1f0fa2c8b0d72434e2277e07e7dddb4ce071ce8
       import: true
     # For development build only
     - name: zmk-module-devtool
