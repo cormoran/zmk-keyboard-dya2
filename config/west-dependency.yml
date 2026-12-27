@@ -55,7 +55,7 @@ manifest:
     - name: zmk-feature-custom-settings
       revision: 050c2b736e8bac74c3db14619a4c3f8f1a55d4f4  # main
     - name: zmk-feature-runtime-combo
-      revision: a91d451dfd1a60574496971e4ce19d9e0516d4ae  # main
+      revision: 05eb97b1cc6f8833cb6ef7f56bd6e84f18990b96  # main
     - name: zmk-feature-runtime-macro
       revision: f8a15d176b9caec3c279c637463faa9ba8056f6d  # main
     - name: zmk-feature-runtime-tapdance
