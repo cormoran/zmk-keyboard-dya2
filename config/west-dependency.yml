@@ -39,7 +39,7 @@ manifest:
           - edtt
           - trusted-firmware-m
     - name: zmk-driver-hall-scan
-      revision: eb50074f137cfcc544ba6753be775cd62aa64cfc  # Hall Scan pointer input
+      revision: b9f132889872f26b5b42cd264df1b89281b8c157  # Hall Scan pointer input
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
     - name: zmk-feature-os-detection
     - name: zmk-feature-default-layer

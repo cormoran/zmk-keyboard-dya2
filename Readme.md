@@ -167,7 +167,7 @@ threshold or use a per-key primary threshold. Clearing the switch frees its
 record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/eb50074f137cfcc544ba6753be775cd62aa64cfc/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/b9f132889872f26b5b42cd264df1b89281b8c157/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills

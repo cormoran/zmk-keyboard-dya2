@@ -73,9 +73,13 @@ jobs:
         run: west zmk-build -d ./build -q
       - name: Check Jade trackball images
         run: |
+          grep -qx 'CONFIG_ZMK_HALL_INPUT=y' build/jade_left/zephyr/.config
           for target in jade_right_trackball jade_right_trackball_studio_unlocked; do
             dir="build/$target/zephyr"
             test -s "$dir/zmk.uf2"
+            grep -qx 'CONFIG_ZMK_HALL_INPUT=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_INPUT_LISTENER=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_BEHAVIOR_METADATA=y' "$dir/.config"
             grep -qx 'CONFIG_ZMK_HALL_STUDIO_RPC=y' "$dir/.config"
             grep -qx 'CONFIG_ZMK_PMW3610_STUDIO_RPC=y' "$dir/.config"
             grep -qx 'CONFIG_ZMK_POINTING=y' "$dir/.config"
