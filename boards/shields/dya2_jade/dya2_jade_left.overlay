@@ -1,8 +1,18 @@
 #include <hall/xiao_ble.dtsi>
-#include <hall/left-jis.dtsi>
 #include "jade.dtsi"
+
+&hall_sensor {
+    slot-mask = <0x1ffff>;
+    second-mask = <0x1ffff>;
+};
 
 &us_sensor {
     slot-mask = <0x2ffff>;
     second-mask = <0xffff>;
+};
+
+// Illustrative ADC values only. Replace every pair after measuring this half.
+&hall_kscan {
+    released = <1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000>;
+    bottom = <3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000 3000>;
 };

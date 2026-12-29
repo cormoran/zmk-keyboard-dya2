@@ -18,25 +18,51 @@ This repository supports [keymap-editor](https://nickcoutsos.github.io/keymap-ed
 ## Magnetic Jade REV 1.1 (experimental)
 
 For the SC4823S6-TR board with 22 kΩ SLEEP pull-ups, use two XIAO nRF52840
-Plus controllers. Flash **jade_left.uf2** on the USB central and
-**jade_right.uf2** on the BLE peripheral. Both images support JIS and US.
+Plus controllers. Flash **jade_right.uf2** on the USB central and
+**jade_left.uf2** on the BLE peripheral. Both images support JIS and US.
 
 ### Choose the switch layout
 
-JIS is the default. To switch layouts, connect the left half to ZMK Studio,
+JIS is the default. To switch layouts, connect the right half to ZMK Studio,
 press SWL34 (Caps Lock position) to unlock, release all keys, select **JIS**
 or **US** under physical layouts and save. The central sends the selection
-to the right half over BLE, including on reconnect. Only the selected
+to the left half over BLE, including on reconnect. Only the selected
 layout's slots are scanned. You can change layouts without reflashing.
 
 | Layout | Left switches | Right switches | Positions per layer |
 | --- | ---: | ---: | ---: |
-| JIS | 34 | 40 | 148 |
-| US | 33 | 39 | 144 |
+| JIS | 34 | 40 | 156 |
+| US | 33 | 39 | 152 |
+
+Each layout includes eight single-stage touch inputs. When upgrading from
+an experimental left-central image, update **both** halves. The split roles,
+Web IDs and deep key positions changed. Review any stored overrides and
+Studio edits before use. If the halves still have old bonds and cannot
+reconnect, reset split pairing on both sides.
 
 The Jade targets use the ADC and shift-register pins for scanning and BLE
 between halves. They do not enable the standard DYA2 trackball or wired split.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
+
+### Status LEDs and touch inputs
+
+Both halves use the same four-pixel SK6812 status strip as the standard
+DYA2. The boot sequence shows battery and connection status. Battery mode
+leaves the strip off between indications. P0.09 drives DIN and P0.10 enables
+power when low. The firmware configures both NFC pins as GPIOs via UICR.
+The battery divider uses AIN0 so it does not share P0.31 with TPQ0.
+
+The touch inputs are active high. In Studio they appear as two groups of
+four short keys between the shallow and deep rows. These are schematic
+positions. Assign a behavior to each pad in Studio or in the keymap. All
+eight default to `&none` to prevent unintended key presses.
+
+| FPC | nRF52840 Plus | Channel | Left | Right |
+| --- | --- | --- | --- | --- |
+| 19 | P0.31 | TPQ0 | TL1 | TR1 |
+| 20 | P1.03 | TPQ1 | TL2 and TL5 together | TR2 |
+| 21 | P1.05 | TPQ2 | TL3 | TR3 |
+| 22 | P1.07 | TPQ3 | TL4 | TR4 |
 
 ### Studio key positions
 
@@ -73,19 +99,26 @@ change the installed switches. Adjust `settle-us` and `release-us` on both
 ### Assign behaviors and thresholds
 
 Edit [the Jade keymap](config/dya2_jade.keymap) for both layouts. The stock JIS layer
-contains left shallow, right shallow, right deep and left deep bindings in
-that order. US shares the stock bindings of all common switches.
+uses the following zero-based positions. All left inputs fit within the
+128-bit BLE peripheral bitmap.
+
+| Layout | Left shallow | Right shallow | Left deep | Left touch | Right touch | Right deep |
+| --- | --- | --- | --- | --- | --- | --- |
+| JIS | 0–33 | 34–73 | 74–107 | 108–111 | 112–115 | 116–155 |
+| US | 0–32 | 33–71 | 72–104 | 105–108 | 109–112 | 113–151 |
+
+US shares the stock bindings of all common switches.
 SWDL1 uses SWL29. SWDR1, SWR35 and SWR37 use SWR32, SWDR3 and SWDR2,
 respectively. Deep presses keep the shallow behavior active. Deep bindings
 default to `&none`. For example, replace the first shallow binding with
 `&kp LSHIFT` and the first left deep binding with `&kp A` for Shift, then
 Shift+A on SWL31.
 
-Connect the left half over USB to the
+ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
 [Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/main/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
-The first sensor on the left is key 1 and the first on the right is key 41.
+The first sensor on the right is key 1 and the first on the left is key 41.
 
 ## DYA Studio Web UI
 

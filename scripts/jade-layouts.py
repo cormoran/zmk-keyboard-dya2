@@ -84,19 +84,44 @@ def generate():
 
         lines.extend(["", f"&{node} {{", "    keys = <"])
         positions = {}
-        for deep, sides in ((False, ("left", "right")), (True, ("right", "left"))):
-            for side in sides:
-                lines.append(f"        // {side} {'deep' if deep else 'shallow'}")
-                for row in banks[side]:
-                    name = row["switch"]
-                    index = len(positions)
-                    positions[name, deep] = index
-                    lines.append(f"{geometry(row, deep)} // {index} {name}")
+        matrix = []
+        # BLE peripherals send a 128-bit position bitmap. Keep every left
+        # input below 128, including the second stage and the touch pads.
+        for side, stage in (
+            ("left", 0),
+            ("right", 0),
+            ("left", 1),
+            ("left", 2),
+            ("right", 2),
+            ("right", 1),
+        ):
+            offset = len(banks["left"]) if side == "right" else 0
+            if stage == 2:
+                lines.append(f"        // {side} touch TPQ0..3 (schematic positions)")
+                for channel in range(4):
+                    x = (1050 if side == "right" else 200) + channel * 110
+                    lines.append(
+                        f"        &key_physical_attrs 100 40 {x} 607 0 0 0 // {len(matrix)} TPQ{channel}"
+                    )
+                    matrix.append(f"RC(2,{offset + channel})")
+                continue
+            lines.append(f"        // {side} {'deep' if stage else 'shallow'}")
+            for col, row in enumerate(banks[side]):
+                name = row["switch"]
+                index = len(matrix)
+                positions[name, stage] = index
+                lines.append(f"{geometry(row, stage)} // {index} {name}")
+                matrix.append(f"RC({stage},{offset + col})")
+        lines.extend(["    >;", "};"])
+        transform = "hall_transform" if layout == "JIS" else "us_transform"
+        lines.extend(["", f"&{transform} {{", "    map = <"])
+        for start in range(0, len(matrix), 8):
+            lines.append("        " + " ".join(matrix[start : start + 8]))
         lines.extend(["    >;", "};"])
         # ZMK matches common keys by coordinates. Explicitly match the four
         # alternative US switches to their stock JIS bindings for both stages.
         names = US_TO_JIS.values() if layout == "JIS" else US_TO_JIS.keys()
-        aliases = [str(positions[n, deep]) for deep in (False, True) for n in names]
+        aliases = [str(positions[n, deep]) for deep in (0, 1) for n in names]
         maps.extend(
             [
                 f"        {layout.lower()} {{",

@@ -1,15 +1,50 @@
-// JIS provides the stock keymap, calibration arrays and the default layout.
-// Both chain descriptors use the same pins. Only the selected chain scans.
-&hall_layout { display-name = "JIS"; };
-&hall_kscan { sensor = <&jade_selector>; };
-
+#include "../dya2/status.dtsi"
+#include <physical_layouts.dtsi>
 #include <dt-bindings/zmk/matrix_transform.h>
-#define GROUP(r,c) RC(r,c) RC(r,c+1) RC(r,c+2) RC(r,c+3) RC(r,c+4) RC(r,c+5) RC(r,c+6) RC(r,c+7)
-#define FIRST32(r,c) GROUP(r,c) GROUP(r,c+8) GROUP(r,c+16) GROUP(r,c+24)
-#define LEFT_COLS(r) FIRST32(r,0) RC(r,32)
-#define RIGHT_COLS(r) FIRST32(r,33) RC(r,65) RC(r,66) RC(r,67) RC(r,68) RC(r,69) RC(r,70) RC(r,71)
 
 / {
+    chosen {
+        zmk,physical-layout = &hall_layout;
+        zmk,kscan = &jade_kscan;
+    };
+
+    jade_kscan: jade-kscan {
+        compatible = "zmk,kscan-composite";
+        rows = <3>;
+        columns = <40>;
+        magnetic { kscan = <&hall_kscan>; };
+        touch {
+            kscan = <&jade_touch>;
+            row-offset = <2>;
+        };
+    };
+
+    jade_touch: jade-touch {
+        compatible = "zmk,kscan-gpio-direct";
+        // FPC 19-22 in TPQ order. TL2 and TL5 share TPQ1.
+        input-gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>,
+                      <&gpio1 3 GPIO_ACTIVE_HIGH>,
+                      <&gpio1 5 GPIO_ACTIVE_HIGH>,
+                      <&gpio1 7 GPIO_ACTIVE_HIGH>;
+    };
+
+    hall_kscan: hall-kscan {
+        compatible = "cormoran,hall-kscan";
+        sensor = <&jade_selector>;
+    };
+
+    hall_transform: hall-transform {
+        compatible = "zmk,matrix-transform";
+        columns = <74>;
+        rows = <3>;
+    };
+
+    hall_layout: hall-layout {
+        compatible = "zmk,physical-layout";
+        display-name = "JIS";
+        transform = <&hall_transform>;
+    };
+
     jade_selector: jade-selector {
         compatible = "cormoran,jade-selector";
         jis = <&hall_sensor>;
@@ -27,8 +62,7 @@
     us_transform: us-transform {
         compatible = "zmk,matrix-transform";
         columns = <72>;
-        rows = <2>;
-        map = <LEFT_COLS(0) RIGHT_COLS(0) RIGHT_COLS(1) LEFT_COLS(1)>;
+        rows = <3>;
     };
 
     us_layout: us-layout {
@@ -38,10 +72,5 @@
     };
 };
 
-#undef RIGHT_COLS
-#undef LEFT_COLS
-#undef FIRST32
-#undef GROUP
-#undef RC
-
 #include "jade-layouts.dtsi"
+#undef RC

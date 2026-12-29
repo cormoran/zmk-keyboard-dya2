@@ -1,4 +1,4 @@
-if SHIELD_DYA2_JADE_LEFT
+if SHIELD_DYA2_JADE_RIGHT
 
 config ZMK_KEYBOARD_NAME
     default "DYA2 Jade"

@@ -1,3 +1,4 @@
+#include <behaviors/animation_control.dtsi>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
@@ -46,20 +47,21 @@
                 &kp SEMI    &kp INT4     // SWR16 27
                 &kp BSPC    &kp BSLH     // SWR32 SWDR3 (US SWDR1, SWR35)
                 &kp DEL     &kp ENTER    // SWR33 SWDR2 (US SWR37 uses SWDR2)
-                // Right deep, then left deep. Keep the same order within each half.
+                // Left deep (same PAIR order as left shallow)
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
-                &none &none &none &none &none &none &none
-                &none
-                // Left deep
+                &none &none
+                // Touch TPQ0..3, left then right
+                &none &none &none &none
+                &none &none &none &none
+                // Right deep (same PAIR order as right shallow)
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
-                &none
-                &none
+                &none &none &none &none &none &none &none &none
             >;
         };
     };
