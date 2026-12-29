@@ -1,0 +1,40 @@
+#include <dt-bindings/input/input-event-codes.h>
+#include <input/processors.dtsi>
+#include <input/processors/runtime-input-processor.dtsi>
+#include <dt-bindings/zmk/runtime_input_processor.h>
+
+/ {
+	// Disabled default. Enabled by right-trackball snippet.
+	trackball_listener: trackball_listener_0 {
+		compatible = "zmk,input-listener";
+		status = "disabled";
+		input-processors = <&mouse_runtime_input_processor &scroll_runtime_input_processor>;
+	};
+
+	trackball_layout: trackball_layout {
+		compatible = "cormoran,physical-layout-trackball";
+		display-name = "Trackball";
+		size = <180>;
+		x = <1200>;
+		y = <420>;
+
+		linked-device-identifiers = "mouse", "scroll";
+		linked-subsystems = "cormoran_rip", "cormoran_rip";
+	};
+};
+
+&scroll_runtime_input_processor {
+	x-codes = <INPUT_REL_X>;
+	y-codes = <INPUT_REL_Y>;
+	xy-to-scroll-enabled;
+
+	axis-snap-mode = <AXIS_SNAP_MODE_Y>;
+	axis-snap-threshold = <600>;
+};
+
+&spi0 {
+	trackball_r: trackball_r@0 {
+		status = "disabled";
+		reg = <0>;
+	};
+};

@@ -50,3 +50,18 @@ include:
     board: xiao_ble//zmk
     shield: dya2_jade_right
     snippets: [studio-rpc-usb-uart]
+
+  - artifact: jade_right_trackball
+    board: xiao_ble//zmk
+    shield: dya2_jade_right
+    snippets:
+      - studio-rpc-usb-uart
+      - right-trackball
+
+  - artifact: jade_right_trackball_studio_unlocked
+    board: xiao_ble//zmk
+    shield: dya2_jade_right
+    snippets:
+      - studio-rpc-usb-uart
+      - right-trackball
+    cmake-args: -DCONFIG_ZMK_STUDIO_LOCKING=n

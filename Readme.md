@@ -18,8 +18,20 @@ This repository supports [keymap-editor](https://nickcoutsos.github.io/keymap-ed
 ## Magnetic Jade REV 1.1 (experimental)
 
 For the SC4823S6-TR board with 22 kΩ SLEEP pull-ups, use two XIAO nRF52840
-Plus controllers. Flash **jade_right.uf2** on the USB central and
-**jade_left.uf2** on the BLE peripheral. Both images support JIS and US.
+Plus controllers. Flash **jade_left.uf2** on the BLE peripheral and choose
+one right central image from the CI artifact. All images support JIS and US.
+
+| Right central image | PMW3610 trackball | Studio |
+| --- | --- | --- |
+| `jade_right.uf2` | Off | Unlock with SWL34 |
+| `jade_right_trackball.uf2` | On | Unlock with SWL34 |
+| `jade_right_trackball_studio_unlocked.uf2` | On | Always unlocked for testing |
+
+The trackball images use the standard `right-trackball` snippet with SPI0
+on D5 (clock), D8 (data), D9 (interrupt) and D10 (chip select). The initial
+resolution is 600 CPI. Pointer movement works on the base layer. Layer 7
+is reserved for scrolling if added to the keymap. The Jade keymap has no
+automatic mouse layer. Use a locking image for everyday use.
 
 ### Choose the switch layout
 
@@ -41,7 +53,7 @@ Studio edits before use. If the halves still have old bonds and cannot
 reconnect, reset split pairing on both sides.
 
 The Jade targets use the ADC and shift-register pins for scanning and BLE
-between halves. They do not enable the standard DYA2 trackball or wired split.
+between halves. Wired split is disabled.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 
 ### Status LEDs and touch inputs
