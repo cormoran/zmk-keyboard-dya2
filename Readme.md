@@ -167,11 +167,29 @@ threshold or use a per-key primary threshold. Clearing the switch frees its
 record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/09c8d31a06991ff43907ac306e30e38e84dd3154/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/eb50074f137cfcc544ba6753be775cd62aa64cfc/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills
 from the bottom as travel increases. The first sensor on the right is key 1 and the first on the left is key 41.
+
+### Use a magnetic key as a pointer
+
+Choose **Hall Move** in Studio or as an extra action in Hall Scan. Pick
+the output and direction (+X right, -X left, +Y down, -Y up). The stock
+keymap keeps its typing bindings. To dedicate a key to movement, replace
+its binding with e.g. `&hall_move 0 HALL_X_POS`. An extra action keeps the
+primary key active when both thresholds are crossed.
+
+| Device ID | Studio name | Interval | Counts at full travel |
+| --- | --- | --- | --- |
+| 0 | Hall Pointer | 10 ms | 16 |
+| 1 | Hall Precision | 16 ms | 4 |
+
+Edit `interval-ms` or `max-step` on the corresponding input node in
+[the right overlay](boards/shields/dya2_jade/dya2_jade_right.overlay).
+The right half runs both output timers. Left-hand bindings automatically
+request their travel readings over BLE. Flash both halves together.
 
 ## DYA Studio Web UI
 

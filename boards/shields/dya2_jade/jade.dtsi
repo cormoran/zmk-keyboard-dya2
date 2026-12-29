@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+#include <behaviors/hall_move.dtsi>
 #include <zephyr/dt-bindings/adc/adc.h>
 #include <zephyr/dt-bindings/adc/nrf-saadc.h>
 #include <zephyr/dt-bindings/gpio/gpio.h>
