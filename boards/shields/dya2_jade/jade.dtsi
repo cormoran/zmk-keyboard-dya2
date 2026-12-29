@@ -3,14 +3,6 @@
 &hall_layout { display-name = "JIS"; };
 &hall_kscan { sensor = <&jade_selector>; };
 
-// The Studio grid coordinates also associate each US binding with its JIS
-// stock position. Match SWDL1 to SWL29 and SWR37 to SWDR2 on both stages.
-#define BOX(x,y) &key_physical_attrs 100 100 ((x)*100) ((y)*100) 0 0 0
-#define TEN(x,y) BOX(x,y) BOX(x+1,y) BOX(x+2,y) BOX(x+3,y) BOX(x+4,y) BOX(x+5,y) BOX(x+6,y) BOX(x+7,y) BOX(x+8,y) BOX(x+9,y)
-#define BANK(x,y) TEN(x,y) TEN(x,y+1) TEN(x,y+2)
-#define US_LEFT(y) BANK(0,y) BOX(0,y+3) BOX(1,y+3) BOX(3,y+3)
-#define US_RIGHT(y) BANK(11,y) BOX(11,y+3) BOX(12,y+3) BOX(13,y+3) BOX(14,y+3) BOX(15,y+3) BOX(16,y+3) BOX(17,y+3) BOX(18,y+3) BOX(20,y+3)
-
 #include <dt-bindings/zmk/matrix_transform.h>
 #define GROUP(r,c) RC(r,c) RC(r,c+1) RC(r,c+2) RC(r,c+3) RC(r,c+4) RC(r,c+5) RC(r,c+6) RC(r,c+7)
 #define FIRST32(r,c) GROUP(r,c) GROUP(r,c+8) GROUP(r,c+16) GROUP(r,c+24)
@@ -43,7 +35,6 @@
         compatible = "zmk,physical-layout";
         display-name = "US";
         transform = <&us_transform>;
-        keys = <US_LEFT(0) US_RIGHT(0) US_RIGHT(5) US_LEFT(5)>;
     };
 };
 
@@ -52,8 +43,5 @@
 #undef FIRST32
 #undef GROUP
 #undef RC
-#undef US_RIGHT
-#undef US_LEFT
-#undef BANK
-#undef TEN
-#undef BOX
+
+#include "jade-layouts.dtsi"

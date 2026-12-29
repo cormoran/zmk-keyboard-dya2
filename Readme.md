@@ -38,6 +38,23 @@ The Jade targets use the ADC and shift-register pins for scanning and BLE
 between halves. They do not enable the standard DYA2 trackball or wired split.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 
+### Studio key positions
+
+The upper keyboard shows shallow presses and the lower one shows deep
+presses. Both use the switch centers in [switches.csv](boards/shields/dya2_jade/switches.csv).
+Coordinates are in millimeters viewed from above, with X increasing to the
+right and Y downward. The origins are SWL31 on the left and SWR1 on the right.
+
+The generator converts 19.05 mm to 1U, places the two origins 8.5U apart
+and shifts the deep copy down 6.5U. These offsets are for display only.
+Key sizes and thumb rotations follow the DYA2 layout, with a rectangular
+1.25U × 2U approximation for vertical Enter. Each bank stays in PAIR order,
+A before B. An explicit ZMK position map connects the layout-specific
+switches at both stages.
+
+After editing the CSV, run `python3 scripts/jade-layouts.py` at the repository
+root and commit the updated `jade-layouts.dtsi`. CI checks the generated file.
+
 ### Calibrate before use
 
 The supplied readings (1000 released, 3000 bottomed
@@ -57,7 +74,7 @@ change the installed switches. Adjust `settle-us` and `release-us` on both
 
 Edit [the Jade keymap](config/dya2_jade.keymap) for both layouts. The stock JIS layer
 contains left shallow, right shallow, right deep and left deep bindings in
-that order. US shares the stock bindings at matching grid coordinates.
+that order. US shares the stock bindings of all common switches.
 SWDL1 uses SWL29. SWDR1, SWR35 and SWR37 use SWR32, SWDR3 and SWDR2,
 respectively. Deep presses keep the shallow behavior active. Deep bindings
 default to `&none`. For example, replace the first shallow binding with
