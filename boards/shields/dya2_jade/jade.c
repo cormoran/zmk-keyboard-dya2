@@ -25,12 +25,8 @@ static int scan(const struct device *dev, uint16_t *samples) {
                   ZMK_MATRIX_TRANSFORM_T_FOR_NODE(DT_NODELABEL(us_transform));
     const struct device *sensor = use_us ? us : jis;
     const struct hall_backend_api *api = sensor->api;
-    if (use_us) {
-        // The shared scanner expects a fixed frame. US has one fewer key on
-        // each half. Keep the unused final column released without reading it.
-        samples[COUNT - 1] = DT_PROP_BY_IDX(SCANNER, released, UTIL_DEC(COUNT));
-    }
-    return api->scan(sensor, samples);
+    int rc = api->scan(sensor, samples);
+    return rc ? rc : api->count;
 }
 
 static int init(const struct device *dev) {

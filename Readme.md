@@ -83,18 +83,21 @@ root and commit the updated `jade-layouts.dtsi`. CI checks the generated file.
 
 ### Calibrate before use
 
-The supplied readings (1000 released, 3000 bottomed
-out) and delays (10 µs settling, 3 µs release) are placeholders. Measure each
-half, then override `released` and `bottom` on `&hall_kscan` in its
-[shield overlay](boards/shields/dya2_jade). Follow the
-[Hall Scan slot table](https://github.com/cormoran/zmk-driver-hall-scan/blob/39692802e6fbec74c176d2e138e96c75044a6c88/dts/hall/README.md)
-in A/B order for the installed switches. The shared arrays always have 34
-left and 40 right entries. For US, leave the final entry on each half at
-its valid placeholder values. The scanner pads this column with the released
-value. It can appear as 0% in the monitor at a reporting threshold of 0%.
-Calibration and overrides follow the scan index, so check them again if you
-change the installed switches. Adjust `settle-us` and `release-us` on both
-`&hall_sensor` (JIS) and `&us_sensor` (US). Rebuild and flash after calibration.
+Leave all keys up during the first 500 ms after boot or a layout change.
+The initial DT values (1000 released and 3000 bottomed out) are provisional.
+Connect the Hall Scan web app to the right half and open **生 ADC・校正**.
+Select **校正開始** on one half, keep all keys released for 500 ms, then
+fully depress each magnetic key on that half once. Check the green keys
+and select **保存**. Wait for **保存済み** and repeat on the other half.
+Use **キャンセル** to discard a draft. The MCU suppresses magnetic input on
+the side being calibrated until save, cancel or the three-minute timeout.
+
+Each MCU stores endpoints separately for JIS and US. JIS scans 34 left
+and 40 right switches. US scans 33 left and 39 right switches. Recalibrate
+after changing switches. Threshold overrides follow the scan index, so
+review them after switching layouts. Verify the provisional 10 µs settling
+and 3 µs release delays on hardware before adjusting `settle-us` and
+`release-us` on both `&hall_sensor` and `&us_sensor`.
 
 ### Assign behaviors and thresholds
 
@@ -115,10 +118,11 @@ default to `&none`. For example, replace the first shallow binding with
 Shift+A on SWL31.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/main/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/429f52fa8cf4d2c6fee209128e741c2c61f1da71/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
-The first sensor on the right is key 1 and the first on the left is key 41.
+Select a key on the active Studio layout to edit its thresholds. Each key fills
+from the bottom as travel increases. The first sensor on the right is key 1 and the first on the left is key 41.
 
 ## DYA Studio Web UI
 
