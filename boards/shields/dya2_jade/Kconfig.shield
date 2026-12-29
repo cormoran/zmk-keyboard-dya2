@@ -1,0 +1,11 @@
+config SHIELD_DYA2_JADE_JIS_LEFT
+    def_bool $(shields_list_contains,dya2_jade_jis_left)
+
+config SHIELD_DYA2_JADE_JIS_RIGHT
+    def_bool $(shields_list_contains,dya2_jade_jis_right)
+
+config SHIELD_DYA2_JADE_US_LEFT
+    def_bool $(shields_list_contains,dya2_jade_us_left)
+
+config SHIELD_DYA2_JADE_US_RIGHT
+    def_bool $(shields_list_contains,dya2_jade_us_right)

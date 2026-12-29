@@ -38,6 +38,8 @@ manifest:
           - openthread
           - edtt
           - trusted-firmware-m
+    - name: zmk-driver-hall-scan
+      revision: 39692802e6fbec74c176d2e138e96c75044a6c88  # main
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
     - name: zmk-feature-os-detection
     - name: zmk-feature-default-layer

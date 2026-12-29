@@ -41,3 +41,21 @@ include:
     shield: dya2_left
     snippets:
       - develop_peripheral
+
+  - artifact: jade_jis_left
+    board: xiao_ble//zmk
+    shield: dya2_jade_jis_left
+    snippets: [studio-rpc-usb-uart]
+
+  - artifact: jade_jis_right
+    board: xiao_ble//zmk
+    shield: dya2_jade_jis_right
+
+  - artifact: jade_us_left
+    board: xiao_ble//zmk
+    shield: dya2_jade_us_left
+    snippets: [studio-rpc-usb-uart]
+
+  - artifact: jade_us_right
+    board: xiao_ble//zmk
+    shield: dya2_jade_us_right

@@ -1,0 +1,90 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+        base {
+            // Each line follows one PAIR (ADC A, ADC B). See the PCB labels below.
+            bindings = <
+                // Left shallow
+                &kp ESC     &kp LCTRL    // SWL31 25
+                &kp GRAVE   &kp A        // SWL32 13
+                &kp N1      &kp LALT     // SWL1 27
+                &kp N2      &kp X        // SWL2 21
+                &kp N3      &kp C        // SWL3 22
+                &kp N4      &kp V        // SWL4 23
+                &kp N5      &kp B        // SWL5 24
+                &kp N6      &kp H        // SWL6 18
+                &kp TAB     &kp LGUI     // SWL33 26
+                &kp Q       &kp Z        // SWL7 20
+                &kp W       &kp S        // SWL8 14
+                &kp E       &kp D        // SWL9 15
+                &kp R       &kp F        // SWL10 16
+                &kp T       &kp G        // SWL11 17
+                &kp Y       &kp SPACE    // SWL12 30
+                &studio_unlock &kp LSHIFT // SWL34 19
+#ifdef JADE_JIS
+                &kp INT5    &kp SPACE    // SWL28 29
+#else
+                &kp SPACE                // SWDL1
+#endif
+                // Right shallow
+                &kp N7      &kp N        // SWR1 19
+                &kp N8      &kp FSLH     // SWR2 23
+#ifdef JADE_JIS
+                &kp N9      &kp INT1     // SWR3 24
+                &kp N0      &kp BSLH     // SWR4 18
+                &kp MINUS   &kp NUHS     // SWR5 36
+#else
+                &kp N9      &kp RSHIFT   // SWR3 24
+                &kp N0      &kp ENTER    // SWR4 18
+                &kp MINUS   &kp PG_UP    // SWR5 36
+#endif
+                &kp EQUAL   &kp UP       // SWR6 39
+#ifdef JADE_JIS
+                &kp INT3    &kp RSHIFT   // SWR31 40
+#else
+                &kp BSPC    &kp DEL      // SWR31 40
+#endif
+                &kp U       &kp RALT     // SWR7 26
+                &kp I       &kp DOT      // SWR8 22
+                &kp O       &kp SQT      // SWR9 17
+                &kp P       &kp LEFT     // SWR10 28
+                &kp LBKT    &kp END      // SWR11 38
+                &kp RBKT    &kp DOWN     // SWR12 29
+                &kp BSLH    &kp RIGHT    // SWR34 30
+                &kp J       &kp SPACE    // SWR13 25
+                &kp K       &kp M        // SWR14 20
+                &kp L       &kp COMMA    // SWR15 21
+#ifdef JADE_JIS
+                &kp SEMI    &kp INT4     // SWR16 27
+                &kp BSPC    &kp ENTER    // SWR32 SWDR3
+                &kp DEL     &kp ENTER    // SWR33 SWDR2
+#else
+                &kp SEMI    &kp RCTRL    // SWR16 27
+                &kp HOME                 // SWDR1
+                &kp BSLH    &kp ENTER    // SWR35 37
+#endif
+                // Right deep, then left deep. Keep the same order within each half.
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none
+#ifdef JADE_JIS
+                &none
+#endif
+                // Left deep
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none
+                &none
+#ifdef JADE_JIS
+                &none
+#endif
+            >;
+        };
+    };
+};
