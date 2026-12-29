@@ -42,13 +42,13 @@ layout's slots are scanned. You can change layouts without reflashing.
 
 | Layout | Left switches | Right switches | Positions per layer |
 | --- | ---: | ---: | ---: |
-| JIS | 34 | 40 | 156 |
-| US | 33 | 39 | 152 |
+| JIS | 34 | 40 | 82 |
+| US | 33 | 39 | 80 |
 
 Each layout includes eight single-stage touch inputs. When upgrading from
 an experimental left-central image, update **both** halves. The split roles,
-Web IDs and deep key positions changed. Review any stored overrides and
-Studio edits before use. If the halves still have old bonds and cannot
+Web IDs and position counts changed. Reset previous Studio keymap edits on
+upgrade. Old Hall overrides are discarded. If the halves still have old bonds and cannot
 reconnect, reset split pairing on both sides.
 
 The Jade targets use the ADC and shift-register pins for scanning and BLE
@@ -99,7 +99,7 @@ power when low. The firmware configures both NFC pins as GPIOs via UICR.
 The battery divider uses AIN0 so it does not share P0.31 with TPQ0.
 
 The touch inputs are active high. In Studio they appear as two groups of
-four short keys between the shallow and deep rows. These are schematic
+four short keys below the magnetic keys. These are schematic
 positions. Assign a behavior to each pad in Studio or in the keymap. All
 eight default to `&none` to prevent unintended key presses.
 
@@ -112,14 +112,13 @@ eight default to `&none` to prevent unintended key presses.
 
 ### Studio key positions
 
-The upper keyboard shows shallow presses and the lower one shows deep
-presses. Edit [jade-layouts.dtsi](boards/shields/dya2_jade/jade-layouts.dtsi)
+Each magnetic switch has one standard Studio position. Edit [jade-layouts.dtsi](boards/shields/dya2_jade/jade-layouts.dtsi)
 directly. Coordinates use hundredths of a unit. The two halves are 8.5U
-apart and the deep copy is shifted down 6.5U for display.
+apart.
 Key sizes and thumb rotations follow the DYA2 layout, with a rectangular
 1.25U × 2U approximation for vertical Enter. Each bank stays in PAIR order,
 A before B. An explicit ZMK position map connects the layout-specific
-switches at both stages.
+switches.
 
 The JIS and US physical layouts each reference their own composite kscan.
 ZMK switches both the scanner and the transform when selecting a layout.
@@ -152,20 +151,23 @@ Edit [the Jade keymap](config/dya2_jade.keymap) for both layouts. The stock JIS 
 uses the following zero-based positions. All left inputs fit within the
 128-bit BLE peripheral bitmap.
 
-| Layout | Left shallow | Right shallow | Left deep | Left touch | Right touch | Right deep |
-| --- | --- | --- | --- | --- | --- | --- |
-| JIS | 0–33 | 34–73 | 74–107 | 108–111 | 112–115 | 116–155 |
-| US | 0–32 | 33–71 | 72–104 | 105–108 | 109–112 | 113–151 |
+| Layout | Left | Right | Left touch | Right touch |
+| --- | --- | --- | --- | --- |
+| JIS | 0–33 | 34–73 | 74–77 | 78–81 |
+| US | 0–32 | 33–71 | 72–75 | 76–79 |
 
 US shares the stock bindings of all common switches.
 SWDL1 uses SWL29. SWDR1, SWR35 and SWR37 use SWR32, SWDR3 and SWDR2,
-respectively. Deep presses keep the shallow behavior active. Deep bindings
-default to `&none`. For example, replace the first shallow binding with
-`&kp LSHIFT` and the first left deep binding with `&kp A` for Shift, then
-Shift+A on SWL31.
+respectively. The regular keymap controls the primary action on each layer.
+To add a second action, select the switch in Hall Scan and enable an extra
+behavior. For example, with A at 40%, Shift at 20% activates before A.
+An extra threshold at 70% activates after A. Both remain held at full travel.
+The extra action applies across layers and can inherit the global primary
+threshold or use a per-key primary threshold. Clearing the switch frees its
+record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/c67d33e39406ef3e668ddb878b45829f2e35a47a/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/09c8d31a06991ff43907ac306e30e38e84dd3154/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills

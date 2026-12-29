@@ -2,7 +2,7 @@
 
 &hall_layout {
     keys = <
-        // left shallow
+        // left
         &key_physical_attrs 100 100    0    0 (0) 0 0 // 0 SWL31
         &key_physical_attrs 125 100    0  400 (0) 0 0 // 1 SWL25
         &key_physical_attrs 100 100  100    0 (0) 0 0 // 2 SWL32
@@ -37,7 +37,7 @@
         &key_physical_attrs 225 100    0  300 (0) 0 0 // 31 SWL19
         &key_physical_attrs 125 100  375  400 (0) 0 0 // 32 SWL28
         &key_physical_attrs 150 100  500  400 (0) 0 0 // 33 SWL29
-        // right shallow
+        // right
         &key_physical_attrs 100 100  850    0 (0) 0 0 // 34 SWR1
         &key_physical_attrs 100 100  875  300 (0) 0 0 // 35 SWR19
         &key_physical_attrs 100 100  950    0 (0) 0 0 // 36 SWR2
@@ -78,92 +78,16 @@
         &key_physical_attrs 100 100 1525  200 (0) 0 0 // 71 SWDR3
         &key_physical_attrs 100 100 1650    0 (0) 0 0 // 72 SWR33
         &key_physical_attrs 125 200 1625  100 (0) 0 0 // 73 SWDR2
-        // left deep
-        &key_physical_attrs 100 100    0  650 (0) 0 0 // 74 SWL31
-        &key_physical_attrs 125 100    0 1050 (0) 0 0 // 75 SWL25
-        &key_physical_attrs 100 100  100  650 (0) 0 0 // 76 SWL32
-        &key_physical_attrs 100 100  175  850 (0) 0 0 // 77 SWL13
-        &key_physical_attrs 100 100  200  650 (0) 0 0 // 78 SWL1
-        &key_physical_attrs 125 100  250 1050 (0) 0 0 // 79 SWL27
-        &key_physical_attrs 100 100  300  650 (0) 0 0 // 80 SWL2
-        &key_physical_attrs 100 100  325  950 (0) 0 0 // 81 SWL21
-        &key_physical_attrs 100 100  400  650 (0) 0 0 // 82 SWL3
-        &key_physical_attrs 100 100  425  950 (0) 0 0 // 83 SWL22
-        &key_physical_attrs 100 100  500  650 (0) 0 0 // 84 SWL4
-        &key_physical_attrs 100 100  525  950 (0) 0 0 // 85 SWL23
-        &key_physical_attrs 100 100  600  650 (0) 0 0 // 86 SWL5
-        &key_physical_attrs 100 100  625  950 (0) 0 0 // 87 SWL24
-        &key_physical_attrs 100 100  700  650 (0) 0 0 // 88 SWL6
-        &key_physical_attrs 100 100  675  850 (0) 0 0 // 89 SWL18
-        &key_physical_attrs 150 100    0  750 (0) 0 0 // 90 SWL33
-        &key_physical_attrs 125 100  125 1050 (0) 0 0 // 91 SWL26
-        &key_physical_attrs 100 100  150  750 (0) 0 0 // 92 SWL7
-        &key_physical_attrs 100 100  225  950 (0) 0 0 // 93 SWL20
-        &key_physical_attrs 100 100  250  750 (0) 0 0 // 94 SWL8
-        &key_physical_attrs 100 100  275  850 (0) 0 0 // 95 SWL14
-        &key_physical_attrs 100 100  350  750 (0) 0 0 // 96 SWL9
-        &key_physical_attrs 100 100  375  850 (0) 0 0 // 97 SWL15
-        &key_physical_attrs 100 100  450  750 (0) 0 0 // 98 SWL10
-        &key_physical_attrs 100 100  475  850 (0) 0 0 // 99 SWL16
-        &key_physical_attrs 100 100  550  750 (0) 0 0 // 100 SWL11
-        &key_physical_attrs 100 100  575  850 (0) 0 0 // 101 SWL17
-        &key_physical_attrs 100 100  650  750 (0) 0 0 // 102 SWL12
-        &key_physical_attrs 100 100  635 1135 (4500) 685 1185 // 103 SWL30
-        &key_physical_attrs 175 100    0  850 (0) 0 0 // 104 SWL34
-        &key_physical_attrs 225 100    0  950 (0) 0 0 // 105 SWL19
-        &key_physical_attrs 125 100  375 1050 (0) 0 0 // 106 SWL28
-        &key_physical_attrs 150 100  500 1050 (0) 0 0 // 107 SWL29
         // left touch TPQ0..3 (schematic positions)
-        &key_physical_attrs 100 40 200 607 0 0 0 // 108 TPQ0
-        &key_physical_attrs 100 40 310 607 0 0 0 // 109 TPQ1
-        &key_physical_attrs 100 40 420 607 0 0 0 // 110 TPQ2
-        &key_physical_attrs 100 40 530 607 0 0 0 // 111 TPQ3
+        &key_physical_attrs 100 40 200 607 0 0 0 // 74 TPQ0
+        &key_physical_attrs 100 40 310 607 0 0 0 // 75 TPQ1
+        &key_physical_attrs 100 40 420 607 0 0 0 // 76 TPQ2
+        &key_physical_attrs 100 40 530 607 0 0 0 // 77 TPQ3
         // right touch TPQ0..3 (schematic positions)
-        &key_physical_attrs 100 40 1050 607 0 0 0 // 112 TPQ0
-        &key_physical_attrs 100 40 1160 607 0 0 0 // 113 TPQ1
-        &key_physical_attrs 100 40 1270 607 0 0 0 // 114 TPQ2
-        &key_physical_attrs 100 40 1380 607 0 0 0 // 115 TPQ3
-        // right deep
-        &key_physical_attrs 100 100  850  650 (0) 0 0 // 116 SWR1
-        &key_physical_attrs 100 100  875  950 (0) 0 0 // 117 SWR19
-        &key_physical_attrs 100 100  950  650 (0) 0 0 // 118 SWR2
-        &key_physical_attrs 100 100 1275  950 (0) 0 0 // 119 SWR23
-        &key_physical_attrs 100 100 1050  650 (0) 0 0 // 120 SWR3
-        &key_physical_attrs 100 100 1375  950 (0) 0 0 // 121 SWR24
-        &key_physical_attrs 100 100 1150  650 (0) 0 0 // 122 SWR4
-        &key_physical_attrs 100 100 1325  850 (0) 0 0 // 123 SWR18
-        &key_physical_attrs 100 100 1250  650 (0) 0 0 // 124 SWR5
-        &key_physical_attrs 100 100 1425  850 (0) 0 0 // 125 SWR36
-        &key_physical_attrs 100 100 1350  650 (0) 0 0 // 126 SWR6
-        &key_physical_attrs 100 100 1575  950 (0) 0 0 // 127 SWR39
-        &key_physical_attrs 100 100 1450  650 (0) 0 0 // 128 SWR31
-        &key_physical_attrs 100 100 1675  950 (0) 0 0 // 129 SWR40
-        &key_physical_attrs 100 100  900  750 (0) 0 0 // 130 SWR7
-        &key_physical_attrs 100 100  925 1050 (0) 0 0 // 131 SWR26
-        &key_physical_attrs 100 100 1000  750 (0) 0 0 // 132 SWR8
-        &key_physical_attrs 100 100 1175  950 (0) 0 0 // 133 SWR22
-        &key_physical_attrs 100 100 1100  750 (0) 0 0 // 134 SWR9
-        &key_physical_attrs 100 100 1225  850 (0) 0 0 // 135 SWR17
-        &key_physical_attrs 100 100 1200  750 (0) 0 0 // 136 SWR10
-        &key_physical_attrs 100 100 1475 1050 (0) 0 0 // 137 SWR28
-        &key_physical_attrs 100 100 1300  750 (0) 0 0 // 138 SWR11
-        &key_physical_attrs 100 100 1475  950 (0) 0 0 // 139 SWR38
-        &key_physical_attrs 100 100 1400  750 (0) 0 0 // 140 SWR12
-        &key_physical_attrs 100 100 1575 1050 (0) 0 0 // 141 SWR29
-        &key_physical_attrs 100 100 1500  750 (0) 0 0 // 142 SWR34
-        &key_physical_attrs 100 100 1675 1050 (0) 0 0 // 143 SWR30
-        &key_physical_attrs 100 100  825  850 (0) 0 0 // 144 SWR13
-        &key_physical_attrs 100 100  840 1135 (-4500) 890 1185 // 145 SWR25
-        &key_physical_attrs 100 100  925  850 (0) 0 0 // 146 SWR14
-        &key_physical_attrs 100 100  975  950 (0) 0 0 // 147 SWR20
-        &key_physical_attrs 100 100 1025  850 (0) 0 0 // 148 SWR15
-        &key_physical_attrs 100 100 1075  950 (0) 0 0 // 149 SWR21
-        &key_physical_attrs 100 100 1125  850 (0) 0 0 // 150 SWR16
-        &key_physical_attrs 100 100 1375 1050 (0) 0 0 // 151 SWR27
-        &key_physical_attrs 100 100 1550  650 (0) 0 0 // 152 SWR32
-        &key_physical_attrs 100 100 1525  850 (0) 0 0 // 153 SWDR3
-        &key_physical_attrs 100 100 1650  650 (0) 0 0 // 154 SWR33
-        &key_physical_attrs 125 200 1625  750 (0) 0 0 // 155 SWDR2
+        &key_physical_attrs 100 40 1050 607 0 0 0 // 78 TPQ0
+        &key_physical_attrs 100 40 1160 607 0 0 0 // 79 TPQ1
+        &key_physical_attrs 100 40 1270 607 0 0 0 // 80 TPQ2
+        &key_physical_attrs 100 40 1380 607 0 0 0 // 81 TPQ3
     >;
 };
 
@@ -178,23 +102,14 @@
         RC(0,48) RC(0,49) RC(0,50) RC(0,51) RC(0,52) RC(0,53) RC(0,54) RC(0,55)
         RC(0,56) RC(0,57) RC(0,58) RC(0,59) RC(0,60) RC(0,61) RC(0,62) RC(0,63)
         RC(0,64) RC(0,65) RC(0,66) RC(0,67) RC(0,68) RC(0,69) RC(0,70) RC(0,71)
-        RC(0,72) RC(0,73) RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5)
-        RC(1,6) RC(1,7) RC(1,8) RC(1,9) RC(1,10) RC(1,11) RC(1,12) RC(1,13)
-        RC(1,14) RC(1,15) RC(1,16) RC(1,17) RC(1,18) RC(1,19) RC(1,20) RC(1,21)
-        RC(1,22) RC(1,23) RC(1,24) RC(1,25) RC(1,26) RC(1,27) RC(1,28) RC(1,29)
-        RC(1,30) RC(1,31) RC(1,32) RC(1,33) RC(2,0) RC(2,1) RC(2,2) RC(2,3)
-        RC(2,34) RC(2,35) RC(2,36) RC(2,37) RC(1,34) RC(1,35) RC(1,36) RC(1,37)
-        RC(1,38) RC(1,39) RC(1,40) RC(1,41) RC(1,42) RC(1,43) RC(1,44) RC(1,45)
-        RC(1,46) RC(1,47) RC(1,48) RC(1,49) RC(1,50) RC(1,51) RC(1,52) RC(1,53)
-        RC(1,54) RC(1,55) RC(1,56) RC(1,57) RC(1,58) RC(1,59) RC(1,60) RC(1,61)
-        RC(1,62) RC(1,63) RC(1,64) RC(1,65) RC(1,66) RC(1,67) RC(1,68) RC(1,69)
-        RC(1,70) RC(1,71) RC(1,72) RC(1,73)
+        RC(0,72) RC(0,73) RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,34) RC(1,35)
+        RC(1,36) RC(1,37)
     >;
 };
 
 &us_layout {
     keys = <
-        // left shallow
+        // left
         &key_physical_attrs 100 100    0    0 (0) 0 0 // 0 SWL31
         &key_physical_attrs 125 100    0  400 (0) 0 0 // 1 SWL25
         &key_physical_attrs 100 100  100    0 (0) 0 0 // 2 SWL32
@@ -228,7 +143,7 @@
         &key_physical_attrs 175 100    0  200 (0) 0 0 // 30 SWL34
         &key_physical_attrs 225 100    0  300 (0) 0 0 // 31 SWL19
         &key_physical_attrs 275 100  375  400 (0) 0 0 // 32 SWDL1
-        // right shallow
+        // right
         &key_physical_attrs 100 100  850    0 (0) 0 0 // 33 SWR1
         &key_physical_attrs 100 100  875  300 (0) 0 0 // 34 SWR19
         &key_physical_attrs 100 100  950    0 (0) 0 0 // 35 SWR2
@@ -268,90 +183,16 @@
         &key_physical_attrs 200 100 1550    0 (0) 0 0 // 69 SWDR1
         &key_physical_attrs 150 100 1600  100 (0) 0 0 // 70 SWR35
         &key_physical_attrs 225 100 1525  200 (0) 0 0 // 71 SWR37
-        // left deep
-        &key_physical_attrs 100 100    0  650 (0) 0 0 // 72 SWL31
-        &key_physical_attrs 125 100    0 1050 (0) 0 0 // 73 SWL25
-        &key_physical_attrs 100 100  100  650 (0) 0 0 // 74 SWL32
-        &key_physical_attrs 100 100  175  850 (0) 0 0 // 75 SWL13
-        &key_physical_attrs 100 100  200  650 (0) 0 0 // 76 SWL1
-        &key_physical_attrs 125 100  250 1050 (0) 0 0 // 77 SWL27
-        &key_physical_attrs 100 100  300  650 (0) 0 0 // 78 SWL2
-        &key_physical_attrs 100 100  325  950 (0) 0 0 // 79 SWL21
-        &key_physical_attrs 100 100  400  650 (0) 0 0 // 80 SWL3
-        &key_physical_attrs 100 100  425  950 (0) 0 0 // 81 SWL22
-        &key_physical_attrs 100 100  500  650 (0) 0 0 // 82 SWL4
-        &key_physical_attrs 100 100  525  950 (0) 0 0 // 83 SWL23
-        &key_physical_attrs 100 100  600  650 (0) 0 0 // 84 SWL5
-        &key_physical_attrs 100 100  625  950 (0) 0 0 // 85 SWL24
-        &key_physical_attrs 100 100  700  650 (0) 0 0 // 86 SWL6
-        &key_physical_attrs 100 100  675  850 (0) 0 0 // 87 SWL18
-        &key_physical_attrs 150 100    0  750 (0) 0 0 // 88 SWL33
-        &key_physical_attrs 125 100  125 1050 (0) 0 0 // 89 SWL26
-        &key_physical_attrs 100 100  150  750 (0) 0 0 // 90 SWL7
-        &key_physical_attrs 100 100  225  950 (0) 0 0 // 91 SWL20
-        &key_physical_attrs 100 100  250  750 (0) 0 0 // 92 SWL8
-        &key_physical_attrs 100 100  275  850 (0) 0 0 // 93 SWL14
-        &key_physical_attrs 100 100  350  750 (0) 0 0 // 94 SWL9
-        &key_physical_attrs 100 100  375  850 (0) 0 0 // 95 SWL15
-        &key_physical_attrs 100 100  450  750 (0) 0 0 // 96 SWL10
-        &key_physical_attrs 100 100  475  850 (0) 0 0 // 97 SWL16
-        &key_physical_attrs 100 100  550  750 (0) 0 0 // 98 SWL11
-        &key_physical_attrs 100 100  575  850 (0) 0 0 // 99 SWL17
-        &key_physical_attrs 100 100  650  750 (0) 0 0 // 100 SWL12
-        &key_physical_attrs 100 100  635 1135 (4500) 685 1185 // 101 SWL30
-        &key_physical_attrs 175 100    0  850 (0) 0 0 // 102 SWL34
-        &key_physical_attrs 225 100    0  950 (0) 0 0 // 103 SWL19
-        &key_physical_attrs 275 100  375 1050 (0) 0 0 // 104 SWDL1
         // left touch TPQ0..3 (schematic positions)
-        &key_physical_attrs 100 40 200 607 0 0 0 // 105 TPQ0
-        &key_physical_attrs 100 40 310 607 0 0 0 // 106 TPQ1
-        &key_physical_attrs 100 40 420 607 0 0 0 // 107 TPQ2
-        &key_physical_attrs 100 40 530 607 0 0 0 // 108 TPQ3
+        &key_physical_attrs 100 40 200 607 0 0 0 // 72 TPQ0
+        &key_physical_attrs 100 40 310 607 0 0 0 // 73 TPQ1
+        &key_physical_attrs 100 40 420 607 0 0 0 // 74 TPQ2
+        &key_physical_attrs 100 40 530 607 0 0 0 // 75 TPQ3
         // right touch TPQ0..3 (schematic positions)
-        &key_physical_attrs 100 40 1050 607 0 0 0 // 109 TPQ0
-        &key_physical_attrs 100 40 1160 607 0 0 0 // 110 TPQ1
-        &key_physical_attrs 100 40 1270 607 0 0 0 // 111 TPQ2
-        &key_physical_attrs 100 40 1380 607 0 0 0 // 112 TPQ3
-        // right deep
-        &key_physical_attrs 100 100  850  650 (0) 0 0 // 113 SWR1
-        &key_physical_attrs 100 100  875  950 (0) 0 0 // 114 SWR19
-        &key_physical_attrs 100 100  950  650 (0) 0 0 // 115 SWR2
-        &key_physical_attrs 100 100 1275  950 (0) 0 0 // 116 SWR23
-        &key_physical_attrs 100 100 1050  650 (0) 0 0 // 117 SWR3
-        &key_physical_attrs 100 100 1375  950 (0) 0 0 // 118 SWR24
-        &key_physical_attrs 100 100 1150  650 (0) 0 0 // 119 SWR4
-        &key_physical_attrs 100 100 1325  850 (0) 0 0 // 120 SWR18
-        &key_physical_attrs 100 100 1250  650 (0) 0 0 // 121 SWR5
-        &key_physical_attrs 100 100 1425  850 (0) 0 0 // 122 SWR36
-        &key_physical_attrs 100 100 1350  650 (0) 0 0 // 123 SWR6
-        &key_physical_attrs 100 100 1575  950 (0) 0 0 // 124 SWR39
-        &key_physical_attrs 100 100 1450  650 (0) 0 0 // 125 SWR31
-        &key_physical_attrs 100 100 1675  950 (0) 0 0 // 126 SWR40
-        &key_physical_attrs 100 100  900  750 (0) 0 0 // 127 SWR7
-        &key_physical_attrs 100 100  925 1050 (0) 0 0 // 128 SWR26
-        &key_physical_attrs 100 100 1000  750 (0) 0 0 // 129 SWR8
-        &key_physical_attrs 100 100 1175  950 (0) 0 0 // 130 SWR22
-        &key_physical_attrs 100 100 1100  750 (0) 0 0 // 131 SWR9
-        &key_physical_attrs 100 100 1225  850 (0) 0 0 // 132 SWR17
-        &key_physical_attrs 100 100 1200  750 (0) 0 0 // 133 SWR10
-        &key_physical_attrs 100 100 1475 1050 (0) 0 0 // 134 SWR28
-        &key_physical_attrs 100 100 1300  750 (0) 0 0 // 135 SWR11
-        &key_physical_attrs 100 100 1475  950 (0) 0 0 // 136 SWR38
-        &key_physical_attrs 100 100 1400  750 (0) 0 0 // 137 SWR12
-        &key_physical_attrs 100 100 1575 1050 (0) 0 0 // 138 SWR29
-        &key_physical_attrs 100 100 1500  750 (0) 0 0 // 139 SWR34
-        &key_physical_attrs 100 100 1675 1050 (0) 0 0 // 140 SWR30
-        &key_physical_attrs 100 100  825  850 (0) 0 0 // 141 SWR13
-        &key_physical_attrs 100 100  840 1135 (-4500) 890 1185 // 142 SWR25
-        &key_physical_attrs 100 100  925  850 (0) 0 0 // 143 SWR14
-        &key_physical_attrs 100 100  975  950 (0) 0 0 // 144 SWR20
-        &key_physical_attrs 100 100 1025  850 (0) 0 0 // 145 SWR15
-        &key_physical_attrs 100 100 1075  950 (0) 0 0 // 146 SWR21
-        &key_physical_attrs 100 100 1125  850 (0) 0 0 // 147 SWR16
-        &key_physical_attrs 100 100 1375 1050 (0) 0 0 // 148 SWR27
-        &key_physical_attrs 200 100 1550  650 (0) 0 0 // 149 SWDR1
-        &key_physical_attrs 150 100 1600  750 (0) 0 0 // 150 SWR35
-        &key_physical_attrs 225 100 1525  850 (0) 0 0 // 151 SWR37
+        &key_physical_attrs 100 40 1050 607 0 0 0 // 76 TPQ0
+        &key_physical_attrs 100 40 1160 607 0 0 0 // 77 TPQ1
+        &key_physical_attrs 100 40 1270 607 0 0 0 // 78 TPQ2
+        &key_physical_attrs 100 40 1380 607 0 0 0 // 79 TPQ3
     >;
 };
 
@@ -366,30 +207,21 @@
         RC(0,48) RC(0,49) RC(0,50) RC(0,51) RC(0,52) RC(0,53) RC(0,54) RC(0,55)
         RC(0,56) RC(0,57) RC(0,58) RC(0,59) RC(0,60) RC(0,61) RC(0,62) RC(0,63)
         RC(0,64) RC(0,65) RC(0,66) RC(0,67) RC(0,68) RC(0,69) RC(0,70) RC(0,71)
-        RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5) RC(1,6) RC(1,7)
-        RC(1,8) RC(1,9) RC(1,10) RC(1,11) RC(1,12) RC(1,13) RC(1,14) RC(1,15)
-        RC(1,16) RC(1,17) RC(1,18) RC(1,19) RC(1,20) RC(1,21) RC(1,22) RC(1,23)
-        RC(1,24) RC(1,25) RC(1,26) RC(1,27) RC(1,28) RC(1,29) RC(1,30) RC(1,31)
-        RC(1,32) RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,33) RC(2,34) RC(2,35)
-        RC(2,36) RC(1,33) RC(1,34) RC(1,35) RC(1,36) RC(1,37) RC(1,38) RC(1,39)
-        RC(1,40) RC(1,41) RC(1,42) RC(1,43) RC(1,44) RC(1,45) RC(1,46) RC(1,47)
-        RC(1,48) RC(1,49) RC(1,50) RC(1,51) RC(1,52) RC(1,53) RC(1,54) RC(1,55)
-        RC(1,56) RC(1,57) RC(1,58) RC(1,59) RC(1,60) RC(1,61) RC(1,62) RC(1,63)
-        RC(1,64) RC(1,65) RC(1,66) RC(1,67) RC(1,68) RC(1,69) RC(1,70) RC(1,71)
+        RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,33) RC(1,34) RC(1,35) RC(1,36)
     >;
 };
 
 / {
     jade-position-map {
         compatible = "zmk,physical-layout-position-map";
-        // SWDL1 SWDR1 SWR35 SWR37, shallow then deep
+        // SWDL1 SWDR1 SWR35 SWR37
         jis {
             physical-layout = <&hall_layout>;
-            positions = <33 70 71 73 107 152 153 155>;
+            positions = <33 70 71 73>;
         };
         us {
             physical-layout = <&us_layout>;
-            positions = <32 69 70 71 104 149 150 151>;
+            positions = <32 69 70 71>;
         };
     };
 };

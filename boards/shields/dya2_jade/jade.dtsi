@@ -46,12 +46,12 @@
 
     jis_kscan: jis-kscan {
         compatible = "zmk,kscan-composite";
-        rows = <3>;
+        rows = <2>;
         columns = <40>;
         magnetic { kscan = <&jis_hall>; };
         touch {
             kscan = <&jis_touch>;
-            row-offset = <2>;
+            row-offset = <1>;
         };
     };
 
@@ -67,12 +67,12 @@
 
     us_kscan: us-kscan {
         compatible = "zmk,kscan-composite";
-        rows = <3>;
+        rows = <2>;
         columns = <39>;
         magnetic { kscan = <&us_hall>; };
         touch {
             kscan = <&us_touch>;
-            row-offset = <2>;
+            row-offset = <1>;
         };
     };
 
@@ -91,7 +91,7 @@
     hall_transform: hall-transform {
         compatible = "zmk,matrix-transform";
         columns = <74>;
-        rows = <3>;
+        rows = <2>;
     };
 
     hall_layout: hall-layout {
@@ -116,7 +116,7 @@
     us_transform: us-transform {
         compatible = "zmk,matrix-transform";
         columns = <72>;
-        rows = <3>;
+        rows = <2>;
     };
 
     us_layout: us-layout {
