@@ -1,3 +1,0 @@
-#define JADE_JIS
-#include <hall/xiao_ble.dtsi>
-#include <hall/right-jis.dtsi>

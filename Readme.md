@@ -18,34 +18,54 @@ This repository supports [keymap-editor](https://nickcoutsos.github.io/keymap-ed
 ## Magnetic Jade REV 1.1 (experimental)
 
 For the SC4823S6-TR board with 22 kΩ SLEEP pull-ups, use two XIAO nRF52840
-Plus controllers and flash a matching pair from the build artifacts.
+Plus controllers. Flash **jade_left.uf2** on the USB central and
+**jade_right.uf2** on the BLE peripheral. Both images support JIS and US.
 
-| Layout | Left, USB and Studio central | Right, BLE peripheral |
-| --- | --- | --- |
-| JIS | `jade_jis_left.uf2` | `jade_jis_right.uf2` |
-| US | `jade_us_left.uf2` | `jade_us_right.uf2` |
+### Choose the switch layout
+
+JIS is the default. To switch layouts, connect the left half to ZMK Studio,
+press SWL34 (Caps Lock position) to unlock, release all keys, select **JIS**
+or **US** under physical layouts and save. The central sends the selection
+to the right half over BLE, including on reconnect. Only the selected
+layout's slots are scanned. You can change layouts without reflashing.
+
+| Layout | Left switches | Right switches | Positions per layer |
+| --- | ---: | ---: | ---: |
+| JIS | 34 | 40 | 148 |
+| US | 33 | 39 | 144 |
 
 The Jade targets use the ADC and shift-register pins for scanning and BLE
 between halves. They do not enable the standard DYA2 trackball or wired split.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 
-**Calibrate before use.** The supplied readings (1000 released, 3000 bottomed
+### Calibrate before use
+
+The supplied readings (1000 released, 3000 bottomed
 out) and delays (10 µs settling, 3 µs release) are placeholders. Measure each
 half, then override `released` and `bottom` on `&hall_kscan` in its
 [shield overlay](boards/shields/dya2_jade). Follow the
 [Hall Scan slot table](https://github.com/cormoran/zmk-driver-hall-scan/blob/39692802e6fbec74c176d2e138e96c75044a6c88/dts/hall/README.md)
-in A/B order, skipping missing sensors. Adjust `settle-us` and `release-us`
-on `&hall_sensor` as needed. Rebuild and flash the calibrated images.
+in A/B order for the installed switches. The shared arrays always have 34
+left and 40 right entries. For US, leave the final entry on each half at
+its valid placeholder values. The scanner pads this column with the released
+value. It can appear as 0% in the monitor at a reporting threshold of 0%.
+Calibration and overrides follow the scan index, so check them again if you
+change the installed switches. Adjust `settle-us` and `release-us` on both
+`&hall_sensor` (JIS) and `&us_sensor` (US). Rebuild and flash after calibration.
 
-Edit [the Jade keymap](config/dya2_jade.keymap) for both layouts. Each layer
+### Assign behaviors and thresholds
+
+Edit [the Jade keymap](config/dya2_jade.keymap) for both layouts. The stock JIS layer
 contains left shallow, right shallow, right deep and left deep bindings in
-that order. Deep presses keep the shallow behavior active. Deep bindings
+that order. US shares the stock bindings at matching grid coordinates.
+SWDL1 uses SWL29. SWDR1, SWR35 and SWR37 use SWR32, SWDR3 and SWDR2,
+respectively. Deep presses keep the shallow behavior active. Deep bindings
 default to `&none`. For example, replace the first shallow binding with
 `&kp LSHIFT` and the first left deep binding with `&kp A` for Shift, then
 Shift+A on SWL31.
 
 Connect the left half over USB to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/39692802e6fbec74c176d2e138e96c75044a6c88/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/main/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 The first sensor on the left is key 1 and the first on the right is key 41.

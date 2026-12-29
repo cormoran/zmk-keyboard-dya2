@@ -5,7 +5,7 @@
     keymap {
         compatible = "zmk,keymap";
         base {
-            // Each line follows one PAIR (ADC A, ADC B). See the PCB labels below.
+            // JIS stock positions in PAIR order. US aliases are listed alongside them.
             bindings = <
                 // Left shallow
                 &kp ESC     &kp LCTRL    // SWL31 25
@@ -24,29 +24,15 @@
                 &kp T       &kp G        // SWL11 17
                 &kp Y       &kp SPACE    // SWL12 30
                 &studio_unlock &kp LSHIFT // SWL34 19
-#ifdef JADE_JIS
-                &kp INT5    &kp SPACE    // SWL28 29
-#else
-                &kp SPACE                // SWDL1
-#endif
+                &kp INT5    &kp SPACE    // SWL28 29 (US SWDL1 uses SWL29)
                 // Right shallow
                 &kp N7      &kp N        // SWR1 19
                 &kp N8      &kp FSLH     // SWR2 23
-#ifdef JADE_JIS
                 &kp N9      &kp INT1     // SWR3 24
                 &kp N0      &kp BSLH     // SWR4 18
                 &kp MINUS   &kp NUHS     // SWR5 36
-#else
-                &kp N9      &kp RSHIFT   // SWR3 24
-                &kp N0      &kp ENTER    // SWR4 18
-                &kp MINUS   &kp PG_UP    // SWR5 36
-#endif
                 &kp EQUAL   &kp UP       // SWR6 39
-#ifdef JADE_JIS
                 &kp INT3    &kp RSHIFT   // SWR31 40
-#else
-                &kp BSPC    &kp DEL      // SWR31 40
-#endif
                 &kp U       &kp RALT     // SWR7 26
                 &kp I       &kp DOT      // SWR8 22
                 &kp O       &kp SQT      // SWR9 17
@@ -57,33 +43,23 @@
                 &kp J       &kp SPACE    // SWR13 25
                 &kp K       &kp M        // SWR14 20
                 &kp L       &kp COMMA    // SWR15 21
-#ifdef JADE_JIS
                 &kp SEMI    &kp INT4     // SWR16 27
-                &kp BSPC    &kp ENTER    // SWR32 SWDR3
-                &kp DEL     &kp ENTER    // SWR33 SWDR2
-#else
-                &kp SEMI    &kp RCTRL    // SWR16 27
-                &kp HOME                 // SWDR1
-                &kp BSLH    &kp ENTER    // SWR35 37
-#endif
+                &kp BSPC    &kp BSLH     // SWR32 SWDR3 (US SWDR1, SWR35)
+                &kp DEL     &kp ENTER    // SWR33 SWDR2 (US SWR37 uses SWDR2)
                 // Right deep, then left deep. Keep the same order within each half.
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none
-#ifdef JADE_JIS
                 &none
-#endif
                 // Left deep
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none &none &none &none &none &none &none &none
                 &none
-#ifdef JADE_JIS
                 &none
-#endif
             >;
         };
     };

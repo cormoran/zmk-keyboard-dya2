@@ -1,3 +1,0 @@
-#define JADE_US
-#include <hall/xiao_ble.dtsi>
-#include <hall/left-us.dtsi>

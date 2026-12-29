@@ -1,0 +1,8 @@
+#include <hall/xiao_ble.dtsi>
+#include <hall/left-jis.dtsi>
+#include "jade.dtsi"
+
+&us_sensor {
+    slot-mask = <0x2ffff>;
+    second-mask = <0xffff>;
+};
