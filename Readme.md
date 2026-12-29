@@ -55,6 +55,41 @@ The Jade targets use the ADC and shift-register pins for scanning and BLE
 between halves. Wired split is disabled.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 
+<details>
+<summary>Hall sensor wiring and scan order</summary>
+
+The [shield](boards/shields/dya2_jade/jade.dtsi) uses D2 and D3 for ADC A
+and B, D4 for active-low output enable, D6 for data and D7 for the common
+shift/latch clock. The two layout masks live in each half's overlay.
+Read each row A then B. Skip absent sensors and the other layout's slots.
+
+| Slot | Left | Right |
+| --- | --- | --- |
+| 00 | SWL31 SWL25 | SWR1 SWR19 |
+| 01 | SWL32 SWL13 | SWR2 SWR23 |
+| 02 | SWL1 SWL27 | SWR3 SWR24 |
+| 03 | SWL2 SWL21 | SWR4 SWR18 |
+| 04 | SWL3 SWL22 | SWR5 SWR36 |
+| 05 | SWL4 SWL23 | SWR6 SWR39 |
+| 06 | SWL5 SWL24 | SWR31 SWR40 |
+| 07 | SWL6 SWL18 | SWR7 SWR26 |
+| 08 | SWL33 SWL26 | SWR8 SWR22 |
+| 09 | SWL7 SWL20 | SWR9 SWR17 |
+| 10 | SWL8 SWL14 | SWR10 SWR28 |
+| 11 | SWL9 SWL15 | SWR11 SWR38 |
+| 12 | SWL10 SWL16 | SWR12 SWR29 |
+| 13 | SWL11 SWL17 | SWR34 SWR30 |
+| 14 | SWL12 SWL30 | SWR13 SWR25 |
+| 15 | SWL34 SWL19 | SWR14 SWR20 |
+| 16 | SWL28 SWL29 (JIS) | SWR15 SWR21 |
+| 17 | SWDL1 (US) | SWR16 SWR27 |
+| 18 | | SWR32 SWDR3 (JIS) |
+| 19 | | SWR33 SWDR2 (JIS) |
+| 20 | | SWDR1 (US) |
+| 21 | | SWR35 SWR37 (US) |
+
+</details>
+
 ### Status LEDs and touch inputs
 
 Both halves use the same four-pixel SK6812 status strip as the standard
@@ -130,7 +165,7 @@ default to `&none`. For example, replace the first shallow binding with
 Shift+A on SWL31.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/36b9c6e409e0dabb317e174971e3274f8dfd97c3/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/c67d33e39406ef3e668ddb878b45829f2e35a47a/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills
