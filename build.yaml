@@ -46,11 +46,6 @@ include:
     board: xiao_ble//zmk
     shield: dya2_jade_left
 
-  - artifact: jade_right
-    board: xiao_ble//zmk
-    shield: dya2_jade_right
-    snippets: [studio-rpc-usb-uart]
-
   - artifact: jade_right_trackball
     board: xiao_ble//zmk
     shield: dya2_jade_right
