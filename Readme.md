@@ -23,7 +23,6 @@ one right central image from the CI artifact. All images support JIS and US.
 
 | Right central image | PMW3610 trackball | Studio |
 | --- | --- | --- |
-| `jade_right.uf2` | Off | Unlock with SWL34 |
 | `jade_right_trackball.uf2` | On | Unlock with SWL34 |
 | `jade_right_trackball_studio_unlocked.uf2` | On | Always unlocked for testing |
 
@@ -79,24 +78,25 @@ eight default to `&none` to prevent unintended key presses.
 ### Studio key positions
 
 The upper keyboard shows shallow presses and the lower one shows deep
-presses. Both use the switch centers in [switches.csv](boards/shields/dya2_jade/switches.csv).
-Coordinates are in millimeters viewed from above, with X increasing to the
-right and Y downward. The origins are SWL31 on the left and SWR1 on the right.
-
-The generator converts 19.05 mm to 1U, places the two origins 8.5U apart
-and shifts the deep copy down 6.5U. These offsets are for display only.
+presses. Edit [jade-layouts.dtsi](boards/shields/dya2_jade/jade-layouts.dtsi)
+directly. Coordinates use hundredths of a unit. The two halves are 8.5U
+apart and the deep copy is shifted down 6.5U for display.
 Key sizes and thumb rotations follow the DYA2 layout, with a rectangular
 1.25U × 2U approximation for vertical Enter. Each bank stays in PAIR order,
 A before B. An explicit ZMK position map connects the layout-specific
 switches at both stages.
 
-After editing the CSV, run `python3 scripts/jade-layouts.py` at the repository
-root and commit the updated `jade-layouts.dtsi`. CI checks the generated file.
+The JIS and US physical layouts each reference their own composite kscan.
+ZMK switches both the scanner and the transform when selecting a layout.
+The active scanner polls the four touch inputs and scans only the populated
+Hall channels for that layout.
 
 ### Calibrate before use
 
 Leave all keys up during the first 500 ms after boot or a layout change.
-The initial DT values (1000 released and 3000 bottomed out) are provisional.
+The initial values (1000 released and 3000 bottomed out) are provisional.
+Saved endpoints use one byte each. The web monitor displays 12-bit ADC
+samples and the corresponding 12-bit midpoint of each saved bin.
 Connect the Hall Scan web app to the right half and open **生 ADC・校正**.
 Select **校正開始** on one half, keep all keys released for 500 ms, then
 fully depress each magnetic key on that half once. Check the green keys
@@ -130,7 +130,7 @@ default to `&none`. For example, replace the first shallow binding with
 Shift+A on SWL31.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/429f52fa8cf4d2c6fee209128e741c2c61f1da71/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/36b9c6e409e0dabb317e174971e3274f8dfd97c3/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills
