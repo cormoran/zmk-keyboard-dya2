@@ -132,6 +132,12 @@ The initial values (1000 released and 3000 bottomed out) are provisional.
 Saved endpoints use one byte each. The web monitor displays 12-bit ADC
 samples and the corresponding 12-bit midpoint of each saved bin.
 Connect the Hall Scan web app to the right half and open **生 ADC・校正**.
+Compare the raw ADC readings at rest and during a press. In
+**磁気スイッチの極性**, keep automatic to use calibration, or select increasing
+or decreasing for all keys or an individual switch. Apply before calibrating.
+A forced direction rejects peaks in the opposite direction. Flash both halves
+together because the split configuration format has changed.
+
 Select **校正開始** on one half, keep all keys released for 500 ms, then
 fully depress each magnetic key on that half once. Check the green keys
 and select **保存**. Wait for **保存済み** and repeat on the other half.
@@ -140,7 +146,7 @@ the side being calibrated until save, cancel or the three-minute timeout.
 
 Each MCU stores endpoints separately for JIS and US. JIS scans 34 left
 and 40 right switches. US scans 33 left and 39 right switches. Recalibrate
-after changing switches. Threshold overrides follow the scan index, so
+after changing switches. Threshold and polarity overrides follow the scan index, so
 review them after switching layouts. Verify the provisional 10 µs settling
 and 3 µs release delays on hardware before adjusting `settle-us` and
 `release-us` on both `&hall_sensor` and `&us_sensor`.
@@ -167,7 +173,7 @@ threshold or use a per-key primary threshold. Clearing the switch frees its
 record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/b9f132889872f26b5b42cd264df1b89281b8c157/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/8d87f1170ba699b0437913c466144e8204820231/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills
