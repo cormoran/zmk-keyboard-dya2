@@ -3,6 +3,18 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
+    behaviors {
+        // TR1 remains available before either Hall bank has been calibrated.
+        jade_unlock: jade_unlock {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Hold to unlock Studio";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&studio_unlock>, <&none>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
         base {
@@ -49,7 +61,7 @@
                 &kp DEL     &kp ENTER    // SWR33 SWDR2 (US SWR37 uses SWDR2)
                 // Touch TPQ0..3, left then right
                 &none &none &none &none
-                &none &none &none &none
+                &jade_unlock 0 0 &none &none &none
             >;
         };
     };

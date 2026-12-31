@@ -23,7 +23,7 @@ one right central image from the CI artifact. All images support JIS and US.
 
 | Right central image | PMW3610 trackball | Studio |
 | --- | --- | --- |
-| `jade_right_trackball.uf2` | On | Unlock with SWL34 |
+| `jade_right_trackball.uf2` | On | Hold TR1 for 1 s or use SWL34 after calibration |
 | `jade_right_trackball_studio_unlocked.uf2` | On | Always unlocked for testing |
 
 The trackball images use the standard `right-trackball` snippet with SPI0
@@ -35,7 +35,7 @@ automatic mouse layer. Use a locking image for everyday use.
 ### Choose the switch layout
 
 JIS is the default. To switch layouts, connect the right half to ZMK Studio,
-press SWL34 (Caps Lock position) to unlock, release all keys, select **JIS**
+hold TR1 on the right for one second to unlock, release it, select **JIS**
 or **US** under physical layouts and save. The central sends the selection
 to the left half over BLE, including on reconnect. Only the selected
 layout's slots are scanned. You can change layouts without reflashing.
@@ -100,8 +100,9 @@ The battery divider uses AIN0 so it does not share P0.31 with TPQ0.
 
 The touch inputs are active high. In Studio they appear as two groups of
 four short keys below the magnetic keys. These are schematic
-positions. Assign a behavior to each pad in Studio or in the keymap. All
-eight default to `&none` to prevent unintended key presses.
+positions. Assign a behavior to each pad in Studio or in the keymap. The stock
+keymap reserves a one-second hold on TR1 (right TPQ0) for Studio unlock.
+A short tap sends nothing. The other seven inputs default to `&none`.
 
 | FPC | nRF52840 Plus | Channel | Left | Right |
 | --- | --- | --- | --- | --- |
@@ -127,8 +128,12 @@ Hall channels for that layout.
 
 ### Calibrate before use
 
-Leave all keys up during the first 500 ms after boot or a layout change.
-The initial values (1000 released and 3000 bottomed out) are provisional.
+Each half waits for a complete saved profile for the selected layout.
+Leave all keys released at boot and after a layout change. Stable 500 ms
+means set the live zero, and unstable keys retry without sending input.
+Hold TR1 for one second to unlock Studio before calibration. If a saved
+keymap overrides TR1, use the unlocked right image for setup and restore
+the locking image afterwards.
 Saved endpoints use one byte each. The web monitor displays 12-bit ADC
 samples and the corresponding 12-bit midpoint of each saved bin.
 Connect the Hall Scan web app to the right half and open **生 ADC・校正**.
@@ -141,6 +146,8 @@ together because the split configuration format has changed.
 Select **校正開始** on one half, keep all keys released for 500 ms, then
 fully depress each magnetic key on that half once. Check the green keys
 and select **保存**. Wait for **保存済み** and repeat on the other half.
+Close the ADC view with **ADC 表示を終了** and release all keys for 100 ms.
+The live ADC view suspends magnetic input on both connected halves.
 Use **キャンセル** to discard a draft. The MCU suppresses magnetic input on
 the side being calibrated until save, cancel or the three-minute timeout.
 
@@ -179,8 +186,8 @@ threshold or use a per-key primary threshold. Clearing the switch frees its
 record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/5ebeed4a4d3fce0475a6a9f977050341e0f64f14/web)
-and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/d2b756401a9d09537a4dc5280f497ebe7889d143/web)
+and hold TR1 for one second, or press SWL34 after calibration, to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills
 from the bottom as travel increases. The first sensor on the right is key 1 and the first on the left is key 41.
