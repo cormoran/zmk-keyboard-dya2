@@ -78,6 +78,14 @@ Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 <details>
 <summary>Hall sensor wiring and scan order</summary>
 
+Jade defaults to a three-sample median and light smoothing (mode 2).
+The delay between scans is 2 ms during use and 4 ms after one second at
+rest. Rapid Trigger is off by default. See [Hall Scan tuning](https://github.com/cormoran/zmk-driver-hall-scan#tune-travel-and-rapid-trigger)
+for response curves, dead zones and per-key Rapid Trigger settings.
+Thanks to [cr3eperall](https://github.com/cr3eperall/zmk-feature-hall-effect)
+for the MIT-licensed Hall effect reference. Firmware packages include
+the Hall Scan and reference project license notices.
+
 The [shield](boards/shields/dya2_jade/jade.dtsi) uses D2 and D3 for ADC A
 and B, D4 for active-low output enable, D6 for data and D7 for the common
 shift/latch clock. The two layout masks live in each half's overlay.

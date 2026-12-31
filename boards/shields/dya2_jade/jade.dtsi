@@ -64,6 +64,8 @@
 
     jis_hall: jis-hall {
         compatible = "cormoran,hall-kscan";
+        wait-period-press = <2>;
+        wait-period-idle = <4>;
         sensor = <&hall_sensor>;
     };
 
@@ -85,6 +87,8 @@
 
     us_hall: us-hall {
         compatible = "cormoran,hall-kscan";
+        wait-period-press = <2>;
+        wait-period-idle = <4>;
         sensor = <&us_sensor>;
     };
 
