@@ -149,14 +149,17 @@ Hall channels for that layout.
 ### Calibrate before use
 
 Each half waits for a complete saved profile for the selected layout.
-Leave all keys released at boot and after a layout change. Stable 500 ms
-means set the live zero, and unstable keys retry without sending input.
+Leave all keys released at boot and after a layout change. The scanner
+compares five 100 ms averages to set the live zero. Unstable keys retry
+without sending input.
 Hold TR1 for one second to unlock Studio before calibration. If a saved
 keymap overrides TR1, use the unlocked right image for setup and restore
 the locking image afterwards.
 Saved endpoints use one byte each. The web monitor displays 12-bit ADC
 samples and the corresponding 12-bit midpoint of each saved bin.
 Connect the Hall Scan web app to the right half and open **生 ADC・校正**.
+The USB button uses WebUSB on Android Chrome and prefers Web Serial on
+desktop. Disconnect other Studio tabs first.
 Compare the raw ADC readings at rest and during a press. In
 **磁気スイッチの極性**, keep automatic to use calibration, or select increasing
 or decreasing for all keys or an individual switch. Apply before calibrating.
@@ -166,6 +169,10 @@ together because the split configuration format has changed.
 Select **校正開始** on one half, keep all keys released for 500 ms, then
 fully depress each magnetic key on that half once. Check the green keys
 and select **保存**. Wait for **保存済み** and repeat on the other half.
+If release measurement fails, check the reported key while it is at rest.
+A drifting reading or repeated large excursions can indicate movement or
+noise. Readings of 0 or 4095 indicate clipping or an ADC fault. Check the
+wiring and settling time before trying again.
 Close the ADC view with **ADC 表示を終了** and release all keys for 100 ms.
 The live ADC view suspends magnetic input on both connected halves.
 Use **キャンセル** to discard a draft. The MCU suppresses magnetic input on
