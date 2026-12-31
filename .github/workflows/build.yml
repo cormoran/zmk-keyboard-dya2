@@ -110,7 +110,7 @@ jobs:
         run: |
           mkdir -p artifacts
           hall=$(west list zmk-driver-hall-scan -f '{abspath}')
-          cp "$hall/LICENSES/zmk-feature-hall-effect.txt" artifacts/
+          cp "$hall"/LICENSES/*.txt artifacts/
           cp "$hall/LICENSE" artifacts/zmk-driver-hall-scan.txt
           find ./build -type f -path '*/zephyr/zmk.uf2' \
           | while read -r f; do

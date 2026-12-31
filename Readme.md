@@ -17,6 +17,11 @@ This repository supports [keymap-editor](https://nickcoutsos.github.io/keymap-ed
 
 ## Magnetic Jade REV 1.1 (experimental)
 
+Update both halves together. Hall Studio can display per-switch release noise
+and calibration problems. Saving just the valid switches preserves the other
+endpoints. Each half still needs complete calibration before it sends keys.
+Individual extra bindings can use an exclusive 1–250 ms decision window.
+
 For the SC4823S6-TR board with 22 kΩ SLEEP pull-ups, use two XIAO nRF52840
 Plus controllers. Flash **jade_left.uf2** on the BLE peripheral and choose
 one right central image from the CI artifact. All images support JIS and US.
@@ -79,11 +84,14 @@ Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 <summary>Hall sensor wiring and scan order</summary>
 
 Jade defaults to a three-sample median and light smoothing (mode 2).
-The delay between scans is 2 ms during use and 4 ms after one second at
+The target period between scan starts is 2 ms during use and 4 ms after one second at
 rest. Rapid Trigger is off by default. See [Hall Scan tuning](https://github.com/cormoran/zmk-driver-hall-scan#tune-travel-and-rapid-trigger)
 for response curves, dead zones and per-key Rapid Trigger settings.
 Thanks to [cr3eperall](https://github.com/cr3eperall/zmk-feature-hall-effect)
-for the MIT-licensed Hall effect reference. Firmware packages include
+for the MIT-licensed Hall effect reference. Thanks also to
+[pukuhei / LiTomNoa](https://github.com/pukuhei/LiTomNoa) and
+[gohanda11 / zmk-driver-kscan-he](https://github.com/gohanda11/zmk-driver-kscan-he)
+for the scanner, exclusive press and calibration ideas. Firmware packages include
 the Hall Scan and reference project license notices.
 
 The [shield](boards/shields/dya2_jade/jade.dtsi) uses D2 and D3 for ADC A
