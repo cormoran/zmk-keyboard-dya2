@@ -16,8 +16,14 @@
 
 #include "../dya2/trackball.dtsi"
 
-// Match the stock right-hand sensor and reserve layer 7 for scrolling.
-// Jade has no auto-mouse layer in its base keymap.
+#include <behaviors/runtime_tapdance.dtsi>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime-input-processor.dtsi>
+
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <6>;
+};
 &trackball_r { cpi = <600>; };
 &scroll_runtime_input_processor { active-layers = <BIT(7)>; };
 

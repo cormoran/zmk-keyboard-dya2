@@ -28,9 +28,28 @@ one right central image from the CI artifact. All images support JIS and US.
 
 The trackball images use the standard `right-trackball` snippet with SPI0
 on D5 (clock), D8 (data), D9 (interrupt) and D10 (chip select). The initial
-resolution is 600 CPI. Pointer movement works on the base layer. Layer 7
-is reserved for scrolling if added to the keymap. The Jade keymap has no
-automatic mouse layer. Use a locking image for everyday use.
+resolution is 600 CPI. Use a locking image for everyday use.
+
+### Stock modules and layers
+
+Both halves support the custom settings relay. The right central exposes the
+stock Studio modules for BLE management, device info, watchdog, settings,
+input streaming, physical layouts, runtime input processors and Fast Keymap.
+You can also configure runtime combos, macros and tap dances.
+
+OS detection and default layer selection use Base (0), Win (1), Mac (2),
+iOS (3) and Linux (4). Config (5), automatic Mouse (6) and Scroll (7)
+use the same indices as the standard firmware. Layers 1–7 start transparent
+so existing Jade bindings, including TR1 for unlock, work until you edit
+them in Studio. Assign a layer switch to layer 7 to use trackball scrolling.
+
+When upgrading from the earlier experimental Jade builds, update both
+halves together. Back up your calibration and record your keymap and
+per-key overrides first. The new firmware uses CRC16 behavior IDs and
+larger settings pages. On the old firmware, clear custom key bindings
+and per-key Hall overrides before flashing, then recreate them in Studio
+and the Hall app. Old overrides can prevent new settings from saving.
+The Hall calibration endpoints are stored separately.
 
 ### Choose the switch layout
 
@@ -51,8 +70,9 @@ Web IDs and position counts changed. Reset previous Studio keymap edits on
 upgrade. Old Hall overrides are discarded. If the halves still have old bonds and cannot
 reconnect, reset split pairing on both sides.
 
-The Jade targets use the ADC and shift-register pins for scanning and BLE
-between halves. Wired split is disabled.
+Both halves support BLE and the standard single-wire split on D1 (P0.03).
+The half-duplex UART runs at 19,200 baud. D6 and D7 remain dedicated to
+the shift register.
 Keep the original targets and `config/dya2.keymap` for non-magnetic boards.
 
 <details>

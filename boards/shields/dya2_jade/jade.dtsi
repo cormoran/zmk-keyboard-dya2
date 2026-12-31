@@ -4,7 +4,8 @@
 #include <zephyr/dt-bindings/adc/nrf-saadc.h>
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
-&uart0 { status = "disabled"; };
+#include "../dya2/wired-split.dtsi"
+
 &i2c1 { status = "disabled"; };
 
 &adc {
