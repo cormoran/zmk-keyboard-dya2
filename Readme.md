@@ -144,6 +144,12 @@ and select **保存**. Wait for **保存済み** and repeat on the other half.
 Use **キャンセル** to discard a draft. The MCU suppresses magnetic input on
 the side being calibrated until save, cancel or the three-minute timeout.
 
+For one switch, select the key in **生 ADC・校正** and use **このキーだけ再校正**
+or edit the endpoints directly. The panel compares saved values with live
+corrections and can copy a raw reading into either field. Back up each half
+separately as JSON before replacing its calibration. Use both firmware images
+and the matching Hall Scan web app when upgrading.
+
 Each MCU stores endpoints separately for JIS and US. JIS scans 34 left
 and 40 right switches. US scans 33 left and 39 right switches. Recalibrate
 after changing switches. Threshold and polarity overrides follow the scan index, so
@@ -173,7 +179,7 @@ threshold or use a per-key primary threshold. Clearing the switch frees its
 record in the shared custom-settings pool.
 
 ZMK Studio runs on the right half over USB and BLE. Connect the right half to the
-[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/8d87f1170ba699b0437913c466144e8204820231/web)
+[Hall Scan web app](https://github.com/cormoran/zmk-driver-hall-scan/tree/5ebeed4a4d3fce0475a6a9f977050341e0f64f14/web)
 and press SWL34 (Caps Lock position) to unlock Studio. Set global or per-key
 thresholds and start the travel monitor with a separate reporting threshold.
 Select a key on the active Studio layout to edit its thresholds. Each key fills

@@ -39,7 +39,7 @@ manifest:
           - edtt
           - trusted-firmware-m
     - name: zmk-driver-hall-scan
-      revision: 8d87f1170ba699b0437913c466144e8204820231  # Hall Scan configurable polarity
+      revision: 5ebeed4a4d3fce0475a6a9f977050341e0f64f14  # Hall Scan per-key calibration
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
     - name: zmk-feature-os-detection
     - name: zmk-feature-default-layer
