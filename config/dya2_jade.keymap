@@ -1,0 +1,99 @@
+#ifndef ZMK_BEHAVIORS_KEEP_STICKY_LAYER
+#define ZMK_BEHAVIORS_KEEP_STICKY_LAYER
+#endif
+
+#include <behaviors/default_layer.dtsi>
+#include <dt-bindings/zmk_behavior_default_layer/default_layer.h>
+#include <dt-bindings/zmk_driver_animation/animation_trigger.h>
+#include <behaviors/animation_control.dtsi>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+// Match the 74 JIS switches and eight touch positions in the stock layout.
+#define TRANS10 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+#define TRANS40 TRANS10 TRANS10 TRANS10 TRANS10
+#define JADE_LAYER(node, title) node { display-name = title; bindings = <TRANS40 TRANS40 &trans &trans>; };
+
+&sl { release-after-ms = <60000>; };
+
+/ {
+    macros {
+        df_nxt: df_nxt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&df DF_INC &animtrig ANM_TRG 2>;
+            display-name = "Default Layer Next with LED";
+        };
+    };
+
+    behaviors {
+        // TR1 remains available before either Hall bank has been calibrated.
+        jade_unlock: jade_unlock {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Hold to unlock Studio";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+            bindings = <&studio_unlock>, <&none>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+        base {
+            display-name = "Base";
+            // JIS stock positions in PAIR order. US aliases are listed alongside them.
+            bindings = <
+                // Left
+                &kp ESC     &kp LCTRL    // SWL31 25
+                &kp GRAVE   &kp A        // SWL32 13
+                &kp N1      &kp LALT     // SWL1 27
+                &kp N2      &kp X        // SWL2 21
+                &kp N3      &kp C        // SWL3 22
+                &kp N4      &kp V        // SWL4 23
+                &kp N5      &kp B        // SWL5 24
+                &kp N6      &kp H        // SWL6 18
+                &kp TAB     &kp LGUI     // SWL33 26
+                &kp Q       &kp Z        // SWL7 20
+                &kp W       &kp S        // SWL8 14
+                &kp E       &kp D        // SWL9 15
+                &kp R       &kp F        // SWL10 16
+                &kp T       &kp G        // SWL11 17
+                &kp Y       &kp SPACE    // SWL12 30
+                &studio_unlock &kp LSHIFT // SWL34 19
+                &kp INT5    &kp SPACE    // SWL28 29 (US SWDL1 uses SWL29)
+                // Right
+                &kp N7      &kp N        // SWR1 19
+                &kp N8      &kp FSLH     // SWR2 23
+                &kp N9      &kp INT1     // SWR3 24
+                &kp N0      &kp BSLH     // SWR4 18
+                &kp MINUS   &kp NUHS     // SWR5 36
+                &kp EQUAL   &kp UP       // SWR6 39
+                &kp INT3    &kp RSHIFT   // SWR31 40
+                &kp U       &kp RALT     // SWR7 26
+                &kp I       &kp DOT      // SWR8 22
+                &kp O       &kp SQT      // SWR9 17
+                &kp P       &kp LEFT     // SWR10 28
+                &kp LBKT    &kp END      // SWR11 38
+                &kp RBKT    &kp DOWN     // SWR12 29
+                &kp BSLH    &kp RIGHT    // SWR34 30
+                &kp J       &kp SPACE    // SWR13 25
+                &kp K       &kp M        // SWR14 20
+                &kp L       &kp COMMA    // SWR15 21
+                &kp SEMI    &kp INT4     // SWR16 27
+                &kp BSPC    &kp BSLH     // SWR32 SWDR3 (US SWDR1, SWR35)
+                &kp DEL     &kp ENTER    // SWR33 SWDR2 (US SWR37 uses SWDR2)
+                // Touch TPQ0..3, left then right
+                &none &none &none &none
+                &jade_unlock 0 0 &none &none &none
+            >;
+        };
+        JADE_LAYER(windows, "Win")
+        JADE_LAYER(mac, "Mac")
+        JADE_LAYER(ios, "iOS")
+        JADE_LAYER(linux_layer, "Linux")
+        JADE_LAYER(config_layer, "Config")
+        JADE_LAYER(mouse_layer, "Mouse")
+        JADE_LAYER(scroll_layer, "Scroll")
+    };
+};

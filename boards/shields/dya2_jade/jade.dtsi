@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: MIT
+#include <behaviors/hall_move.dtsi>
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+#include "../dya2/wired-split.dtsi"
+
+&i2c1 { status = "disabled"; };
+
+&adc {
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    channel@4 {
+        reg = <4>;
+        zephyr,gain = "ADC_GAIN_1_6";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 10)>;
+        zephyr,input-positive = <NRF_SAADC_AIN4>;
+        zephyr,resolution = <12>;
+    };
+
+    channel@5 {
+        reg = <5>;
+        zephyr,gain = "ADC_GAIN_1_6";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 10)>;
+        zephyr,input-positive = <NRF_SAADC_AIN5>;
+        zephyr,resolution = <12>;
+    };
+};
+
+#include "../dya2/status.dtsi"
+#include <physical_layouts.dtsi>
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,physical-layout = &hall_layout;
+    };
+
+    // Each layout owns its composite and touch child. ZMK dispatches
+    // child callbacks to every composite referencing that child.
+    #define JADE_TOUCH_INPUTS <&gpio0 31 GPIO_ACTIVE_HIGH>, <&gpio1 3 GPIO_ACTIVE_HIGH>, \
+                              <&gpio1 5 GPIO_ACTIVE_HIGH>, <&gpio1 7 GPIO_ACTIVE_HIGH>
+
+    jis_kscan: jis-kscan {
+        compatible = "zmk,kscan-composite";
+        rows = <2>;
+        columns = <40>;
+        magnetic { kscan = <&jis_hall>; };
+        touch {
+            kscan = <&jis_touch>;
+            row-offset = <1>;
+        };
+    };
+
+    jis_touch: jis-touch {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios = JADE_TOUCH_INPUTS;
+    };
+
+    jis_hall: jis-hall {
+        compatible = "cormoran,hall-kscan";
+        wait-period-press = <2>;
+        wait-period-idle = <4>;
+        sensor = <&hall_sensor>;
+    };
+
+    us_kscan: us-kscan {
+        compatible = "zmk,kscan-composite";
+        rows = <2>;
+        columns = <39>;
+        magnetic { kscan = <&us_hall>; };
+        touch {
+            kscan = <&us_touch>;
+            row-offset = <1>;
+        };
+    };
+
+    us_touch: us-touch {
+        compatible = "zmk,kscan-gpio-direct";
+        input-gpios = JADE_TOUCH_INPUTS;
+    };
+
+    us_hall: us-hall {
+        compatible = "cormoran,hall-kscan";
+        wait-period-press = <2>;
+        wait-period-idle = <4>;
+        sensor = <&us_sensor>;
+    };
+
+    #undef JADE_TOUCH_INPUTS
+
+    hall_transform: hall-transform {
+        compatible = "zmk,matrix-transform";
+        columns = <74>;
+        rows = <2>;
+    };
+
+    hall_layout: hall-layout {
+        compatible = "zmk,physical-layout";
+        display-name = "JIS";
+        kscan = <&jis_kscan>;
+        transform = <&hall_transform>;
+    };
+
+    // Both layouts use the same ADC buses and shift registers.
+    #define JADE_CHAIN \
+        compatible = "cormoran,sleep-chain"; \
+        enable-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>; \
+        data-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>; \
+        clock-gpios = <&gpio1 12 GPIO_ACTIVE_HIGH>; \
+        io-channels = <&adc 4>, <&adc 5>;
+
+    hall_sensor: hall-sensor { JADE_CHAIN };
+    us_sensor: us-sensor { JADE_CHAIN };
+    #undef JADE_CHAIN
+
+    us_transform: us-transform {
+        compatible = "zmk,matrix-transform";
+        columns = <72>;
+        rows = <2>;
+    };
+
+    us_layout: us-layout {
+        compatible = "zmk,physical-layout";
+        display-name = "US";
+        kscan = <&us_kscan>;
+        transform = <&us_transform>;
+    };
+};
+
+#include "jade-layouts.dtsi"
+#undef RC

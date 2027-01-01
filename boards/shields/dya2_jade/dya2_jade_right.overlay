@@ -1,0 +1,56 @@
+#include "jade.dtsi"
+
+&hall_sensor {
+    slot-mask = <0xfffff>;
+    second-mask = <0xfffff>;
+};
+
+&us_sensor {
+    slot-mask = <0x33ffff>;
+    second-mask = <0x23ffff>;
+};
+
+&hall_transform { col-offset = <34>; };
+&us_transform { col-offset = <33>; };
+&animation_layer_status { layer-offset = <4>; };
+
+#include "../dya2/trackball.dtsi"
+
+#include <behaviors/runtime_tapdance.dtsi>
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime-input-processor.dtsi>
+
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <6>;
+};
+&trackball_r { cpi = <600>; };
+&scroll_runtime_input_processor { active-layers = <BIT(7)>; };
+
+/ {
+    hall_pointer: hall-pointer {
+        compatible = "cormoran,hall-input";
+        device-id = <0>;
+        display-name = "Hall Pointer";
+        interval-ms = <10>;
+        max-step = <16>;
+    };
+
+    hall_precision: hall-precision {
+        compatible = "cormoran,hall-input";
+        device-id = <1>;
+        display-name = "Hall Precision";
+        interval-ms = <16>;
+        max-step = <4>;
+    };
+
+    hall-pointer-listener {
+        compatible = "zmk,input-listener";
+        device = <&hall_pointer>;
+    };
+
+    hall-precision-listener {
+        compatible = "zmk,input-listener";
+        device = <&hall_precision>;
+    };
+};

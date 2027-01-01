@@ -1,0 +1,11 @@
+#include "jade.dtsi"
+
+&hall_sensor {
+    slot-mask = <0x1ffff>;
+    second-mask = <0x1ffff>;
+};
+
+&us_sensor {
+    slot-mask = <0x2ffff>;
+    second-mask = <0xffff>;
+};

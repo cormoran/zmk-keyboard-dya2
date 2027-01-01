@@ -71,10 +71,47 @@ jobs:
           west zephyr-export
       - name: Build
         run: west zmk-build -d ./build -q
+      - name: Check Jade trackball images
+        run: |
+          # Compare each image against its equivalent stock build. Scanner and
+          # wake settings are specific to the PCB.
+          modules='ANIMATION|BLE_MANAGEMENT|CUSTOM_SETTINGS|DEFAULT_LAYER|DEVICE_INFO|DRIVER_EXT_POWER_TRANSIENT|FAST_KEYMAP|INPUT_STREAM_FEATURE|OS_DETECTION|PHYSICAL_LAYOUTS_FEATURE|PMW3610|RUNTIME_|SETTINGS_RPC|SPLIT_WIRED|SPLIT_BLE|WATCHDOG'
+          for stock in left right_trackball right_trackball_studio_unlocked; do
+            grep -qx 'CONFIG_ZMK_HALL_FILTER_DEFAULT=2' "build/jade_$stock/zephyr/.config"
+            required=$(grep -E "^CONFIG_ZMK_($modules).*=y$" "build/$stock/zephyr/.config")
+            for flag in $required; do
+              grep -qxF "$flag" "build/jade_$stock/zephyr/.config" || {
+                echo "jade_$stock is missing $flag"
+                exit 1
+              }
+            done
+          done
+          grep -qx 'CONFIG_ZMK_HALL_INPUT=y' build/jade_left/zephyr/.config
+          grep -qx 'CONFIG_ZMK_HALL_REQUIRE_CALIBRATION=y' build/jade_left/zephyr/.config
+          for target in jade_right_trackball jade_right_trackball_studio_unlocked; do
+            dir="build/$target/zephyr"
+            test -s "$dir/zmk.uf2"
+            grep -qx 'CONFIG_ZMK_HALL_INPUT=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_HALL_REQUIRE_CALIBRATION=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_INPUT_LISTENER=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_BEHAVIOR_METADATA=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_HALL_STUDIO_RPC=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_PMW3610_STUDIO_RPC=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_POINTING=y' "$dir/.config"
+            grep -qx 'CONFIG_ZMK_BEHAVIOR_LOCAL_ID_TYPE_CRC16=y' "$dir/.config"
+            for behavior in df rmacro rtd rip_ldpi rip_hdpi; do
+              grep -q "^[[:space:]]*$behavior: " "$dir/zephyr.dts"
+            done
+          done
+          grep -qx 'CONFIG_ZMK_STUDIO_LOCKING=y' build/jade_right_trackball/zephyr/.config
+          grep -qx '# CONFIG_ZMK_STUDIO_LOCKING is not set' build/jade_right_trackball_studio_unlocked/zephyr/.config
       - name: Copy artifacts
         shell: sh -x {0}
         run: |
           mkdir -p artifacts
+          hall=$(west list zmk-driver-hall-scan -f '{abspath}')
+          cp "$hall"/LICENSES/*.txt artifacts/
+          cp "$hall/LICENSE" artifacts/zmk-driver-hall-scan.txt
           find ./build -type f -path '*/zephyr/zmk.uf2' \
           | while read -r f; do
               echo "Found: $f"
@@ -111,7 +148,7 @@ jobs:
             --generate-notes \
             --latest \
             --target "${{ needs.prepare-release.outputs.sha }}" \
-            artifacts/*.uf2
+            artifacts/*.uf2 artifacts/*.txt
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ inputs.release }}

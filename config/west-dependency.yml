@@ -38,6 +38,8 @@ manifest:
           - openthread
           - edtt
           - trusted-firmware-m
+    - name: zmk-driver-hall-scan
+      revision: 24fceaa35138e4c16fb5539ce665b2194be44a5d  # Hall Scan settings and calibration cleanup
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
     - name: zmk-feature-os-detection
     - name: zmk-feature-default-layer
